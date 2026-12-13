@@ -1,8 +1,11 @@
 package com.marco.retro.ui;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.os.SystemClock;
 import android.view.View;
 import com.marco.retro.diagnostics.SessionRecorder;
@@ -17,6 +20,15 @@ public final class FrameView extends View implements SessionRecorder.Source {
 
     private final ScenePlayer player;
     private final Overlay overlay = new Overlay();
+    /**
+     * Scenes are painted in software on this single reused bitmap. The GPU only
+     * receives the finished picture, which avoids the native memory growth seen
+     * with hardware accelerated drawing on Android 6.
+     */
+    private final Bitmap buffer = Bitmap.createBitmap(Scene.WIDTH, Scene.HEIGHT, Bitmap.Config.ARGB_8888);
+    private final Canvas bufferCanvas = new Canvas(buffer);
+    private final Paint bufferPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Rect target = new Rect();
     private Scene scene;
     private int sceneIndex = -1;
     private long nameUntil;
@@ -101,26 +113,32 @@ public final class FrameView extends View implements SessionRecorder.Source {
     protected void onDraw(Canvas canvas) {
         long now = SystemClock.uptimeMillis();
         lastFrameAt = now;
-        canvas.drawColor(Color.BLACK);
+        paintFrame(now);
         float scale = Math.min(getWidth() / (float) Scene.WIDTH, getHeight() / (float) Scene.HEIGHT);
-        canvas.save();
-        canvas.translate((getWidth() - Scene.WIDTH * scale) / 2, (getHeight() - Scene.HEIGHT * scale) / 2);
-        canvas.scale(scale, scale);
-        canvas.clipRect(0, 0, Scene.WIDTH, Scene.HEIGHT);
-        // Wrap the clock every hour to keep float precision.
-        scene.draw(canvas, (now % 3600000) / 1000f);
-        if (showClock) {
-            overlay.drawClock(canvas, scene.clockOnTop());
-        }
-        if (now < nameUntil) {
-            overlay.drawName(canvas, getResources().getString(SceneCatalog.get(sceneIndex).nameRes));
-        }
-        canvas.restore();
+        int width = Math.round(Scene.WIDTH * scale);
+        int height = Math.round(Scene.HEIGHT * scale);
+        int left = (getWidth() - width) / 2;
+        int top = (getHeight() - height) / 2;
+        target.set(left, top, left + width, top + height);
+        canvas.drawColor(Color.BLACK);
+        canvas.drawBitmap(buffer, null, target, bufferPaint);
         if (running) {
             if (player.tick(now)) {
                 loadScene();
             }
             postInvalidateDelayed(FRAME_MILLIS);
+        }
+    }
+
+    private void paintFrame(long now) {
+        buffer.eraseColor(Color.BLACK);
+        // Wrap the clock every hour to keep float precision.
+        scene.draw(bufferCanvas, (now % 3600000) / 1000f);
+        if (showClock) {
+            overlay.drawClock(bufferCanvas, scene.clockOnTop());
+        }
+        if (now < nameUntil) {
+            overlay.drawName(bufferCanvas, getResources().getString(SceneCatalog.get(sceneIndex).nameRes));
         }
     }
 }

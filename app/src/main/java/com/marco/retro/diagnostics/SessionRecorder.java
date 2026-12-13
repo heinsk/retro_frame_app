@@ -6,6 +6,8 @@ import android.os.Debug;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Records what the app was doing, so that a freeze or crash on a real device can
@@ -34,6 +36,10 @@ public final class SessionRecorder {
     private final Source source;
     private Thread monitor;
     private long startedAt;
+    private static final int HISTORY_SIZE = 14;
+    /** Native memory seen last in each of the most recent scenes. */
+    private final List<String> history = new ArrayList<String>();
+    private int recordedChanges = -1;
 
     public SessionRecorder(Context context, Source source) {
         this.store = context.getSharedPreferences("session", Context.MODE_PRIVATE);
@@ -93,16 +99,39 @@ public final class SessionRecorder {
         }
     }
 
+    private void remember(String scene, long megabytes) {
+        String entry = "\n" + scene + ": " + megabytes;
+        if (source.sceneChanges() == recordedChanges && !history.isEmpty()) {
+            history.set(history.size() - 1, entry);
+            return;
+        }
+        recordedChanges = source.sceneChanges();
+        history.add(entry);
+        if (history.size() > HISTORY_SIZE) {
+            history.remove(0);
+        }
+    }
+
+    private String historyText() {
+        StringBuilder text = new StringBuilder();
+        for (String entry : history) {
+            text.append(entry);
+        }
+        return text.toString();
+    }
+
     private void save() {
         Runtime runtime = Runtime.getRuntime();
         long now = SystemClock.uptimeMillis();
+        remember(source.sceneName(), Debug.getNativeHeapAllocatedSize() / 1048576);
         SharedPreferences.Editor editor = store.edit().putString(STATE, "Animación: " + source.sceneName()
                 + "\nTiempo abierta: " + (now - startedAt) / 1000 + " s"
                 + "\nCambios: " + source.sceneChanges()
                 + "\nMemoria Java: " + (runtime.totalMemory() - runtime.freeMemory()) / 1048576
                 + " de " + runtime.maxMemory() / 1048576 + " MB"
                 + "\nMemoria nativa: " + Debug.getNativeHeapAllocatedSize() / 1048576 + " MB"
-                + "\nMemoria total (PSS): " + Debug.getPss() / 1024 + " MB");
+                + "\nMemoria total (PSS): " + Debug.getPss() / 1024 + " MB"
+                + "\n\nNativa por animación (MB):" + historyText());
         long silent = now - source.lastFrameAt();
         if (silent > FROZEN_AFTER) {
             StringBuilder trace = new StringBuilder("CONGELADA " + silent / 1000 + " s\n");
