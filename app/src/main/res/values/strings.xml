@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User interface texts (Spanish). -->
+<resources>
+    <string name="app_name">Marco Retro</string>
+    <string name="gesture_help">Toca o desliza a la derecha: siguiente. Izquierda: anterior. Mantén presionado: ajustes.</string>
+    <string name="menu_interval">Cambiar cada…</string>
+    <string name="menu_show_clock">Mostrar reloj</string>
+    <string name="menu_hide_clock">Ocultar reloj</string>
+
+    <string-array name="interval_labels">
+        <item>15 segundos</item>
+        <item>30 segundos</item>
+        <item>1 minuto</item>
+        <item>5 minutos</item>
+        <item>10 minutos</item>
+    </string-array>
+
+    <string name="scene_matrix">Matrix</string>
+    <string name="scene_sunset">Atardecer</string>
+    <string name="scene_starfield">Estrellas</string>
+    <string name="scene_oscilloscope">Osciloscopio</string>
+    <string name="scene_equalizer">Ecualizador</string>
+    <string name="scene_tunnel">Túnel</string>
+    <string name="scene_city">Ciudad moderna</string>
+    <string name="scene_circuit">Circuito eléctrico</string>
+    <string name="scene_space_flight">Vuelo espacial</string>
+    <string name="scene_cockpit">Cabina</string>
+    <string name="scene_cassette">Casete</string>
+    <string name="scene_assistant">Asistente holográfico</string>
+    <string name="scene_math_plots">Gráficas matemáticas</string>
+</resources>

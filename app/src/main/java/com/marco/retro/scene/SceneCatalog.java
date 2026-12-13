@@ -1,0 +1,113 @@
+package com.marco.retro.scene;
+
+import com.marco.retro.R;
+
+/**
+ * Ordered list of the available animations. To add one, create a
+ * {@link Scene} implementation and register it here; nothing else changes.
+ */
+public final class SceneCatalog {
+    /** Factory for one scene, plus the name shown on screen. */
+    public abstract static class Entry {
+        public final int nameRes;
+
+        Entry(int nameRes) {
+            this.nameRes = nameRes;
+        }
+
+        /** @return a new instance with fresh animation state. */
+        public abstract Scene create();
+    }
+
+    private static final Entry[] ENTRIES = {
+            new Entry(R.string.scene_matrix) {
+                @Override
+                public Scene create() {
+                    return new MatrixScene();
+                }
+            },
+            new Entry(R.string.scene_sunset) {
+                @Override
+                public Scene create() {
+                    return new SunsetScene();
+                }
+            },
+            new Entry(R.string.scene_starfield) {
+                @Override
+                public Scene create() {
+                    return new StarfieldScene();
+                }
+            },
+            new Entry(R.string.scene_oscilloscope) {
+                @Override
+                public Scene create() {
+                    return new OscilloscopeScene();
+                }
+            },
+            new Entry(R.string.scene_equalizer) {
+                @Override
+                public Scene create() {
+                    return new EqualizerScene();
+                }
+            },
+            new Entry(R.string.scene_tunnel) {
+                @Override
+                public Scene create() {
+                    return new TunnelScene();
+                }
+            },
+            new Entry(R.string.scene_city) {
+                @Override
+                public Scene create() {
+                    return new CityScene();
+                }
+            },
+            new Entry(R.string.scene_circuit) {
+                @Override
+                public Scene create() {
+                    return new CircuitScene();
+                }
+            },
+            new Entry(R.string.scene_space_flight) {
+                @Override
+                public Scene create() {
+                    return new SpaceFlightScene();
+                }
+            },
+            new Entry(R.string.scene_cockpit) {
+                @Override
+                public Scene create() {
+                    return new CockpitScene();
+                }
+            },
+            new Entry(R.string.scene_cassette) {
+                @Override
+                public Scene create() {
+                    return new CassetteScene();
+                }
+            },
+            new Entry(R.string.scene_assistant) {
+                @Override
+                public Scene create() {
+                    return new AssistantScene();
+                }
+            },
+            new Entry(R.string.scene_math_plots) {
+                @Override
+                public Scene create() {
+                    return new MathPlotScene();
+                }
+            }
+    };
+
+    private SceneCatalog() {
+    }
+
+    public static int size() {
+        return ENTRIES.length;
+    }
+
+    public static Entry get(int index) {
+        return ENTRIES[index];
+    }
+}

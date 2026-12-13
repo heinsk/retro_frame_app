@@ -1,0 +1,65 @@
+# Marco Retro
+
+Aplicación para dar una segunda vida a tabletas Android antiguas (Android 6.0 o superior):
+muestra animaciones retro a pantalla completa, con reloj, como un marco decorativo.
+No pide permisos ni usa internet.
+
+## Animaciones
+
+| # | Animación | Descripción |
+|---|-----------|-------------|
+| 1 | Matrix | Lluvia de caracteres verdes. |
+| 2 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
+| 3 | Estrellas | Viaje a través de estrellas de colores. |
+| 4 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo. |
+| 5 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
+| 6 | Túnel | Cuadros de neón que giran y forman un túnel. |
+| 7 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
+| 8 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
+| 9 | Vuelo espacial | Cazas en formación y nave nodriza sobre un planeta. |
+| 10 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
+| 11 | Casete | Cinta girando con medidores y notas musicales. |
+| 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
+| 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
+
+## Controles
+
+- **Toque o deslizar a la derecha:** siguiente animación.
+- **Deslizar a la izquierda:** animación anterior.
+- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos) u ocultar el reloj.
+
+## Compilación
+
+**Android Studio:** abre la carpeta del proyecto y ejecuta el módulo `app`.
+
+**Línea de comandos (Ubuntu/Debian), sin Gradle:**
+
+```bash
+sudo apt install default-jdk aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
+./scripts/build.sh
+```
+
+El APK se genera en `build/cli/retro-frame.apk`.
+
+## Instalación en la tableta
+
+1. Activa **Ajustes → Seguridad → Orígenes desconocidos**.
+2. Copia el APK a la tableta y ábrelo.
+3. Toca **Instalar** y, al terminar, vuelve a desactivar esa opción.
+
+Si tienes instalada una versión firmada con otra llave, desinstálala primero.
+
+## Estructura del código
+
+```
+app/src/main/java/com/marco/retro/
+├── MainActivity.java   Une la vista, los gestos y los ajustes
+├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
+├── render/             Primitivas de dibujo sobre Canvas
+├── scene/              Una clase por animación y su catálogo
+├── settings/           Preferencias guardadas
+└── ui/                 Vista, gestos, menú y reloj
+```
+
+Para agregar una animación: crea una clase en `scene/`, regístrala en `SceneCatalog`
+y añade su nombre en `res/values/strings.xml`.

@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.marco.retro'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.marco.retro'
+        minSdk 23        // Android 6.0, the target tablet.
+        targetSdk 23
+        versionCode 7
+        versionName '7.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        // Sideloaded app for old tablets; Play Store target rules do not apply.
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
