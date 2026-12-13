@@ -15,6 +15,15 @@ final class CockpitScene extends CanvasScene {
         return true;
     }
 
+    private static final float[][] NEBULAE = {{220, 150, 300}, {720, 300, 340}, {520, 80, 200}};
+    /** Asteroids are painted from the farthest to the nearest (index 2 is depth). */
+    private static final Comparator<float[]> FARTHEST_FIRST = new Comparator<float[]>() {
+        @Override
+        public int compare(float[] a, float[] b) {
+            return Float.compare(b[2], a[2]);
+        }
+    };
+    private final float[] rockOutline = new float[20];
     private float[][] cs, ast;
     private float[] rock(float z) {
         float[] k = new float[16];
@@ -24,12 +33,11 @@ final class CockpitScene extends CanvasScene {
     }
     private void outside(float t, float cx, float cy, float warp) {
         box(0, 0, 960, 600, 0xFF01020A);
-        float[][] neb = {{220, 150, 300}, {720, 300, 340}, {520, 80, 200}};
         int[] nc = ints(rgb(.35f, 120, 40, 170), rgb(.3f, 20, 100, 170), rgb(.2f, 200, 60, 110));
         for (int i = 0; i < 3; i++) {
-            float x = neb[i][0] + cx - 480, y = neb[i][1] + cy - 220;
+            float x = NEBULAE[i][0] + cx - 480, y = NEBULAE[i][1] + cy - 220;
             pushOrigin(x, y);
-            disc(0, 0, neb[i][2], radial(0, 0, 0, neb[i][2], nc[i], withAlpha(0, nc[i])));
+            disc(0, 0, NEBULAE[i][2], radial(0, 0, 0, NEBULAE[i][2], nc[i], withAlpha(0, nc[i])));
             popOrigin();
         }
         for (float[] s : cs) {
@@ -66,16 +74,14 @@ final class CockpitScene extends CanvasScene {
             for (int i = 0; i < 12; i++) box(mx - 80 + i * 13, my + 4, 4, 2, (i + (int) (t * 2)) % 5 > 0 ? 0xFFFFE9A8 : 0xFF444444);
             opacity = 1;
         }
-        Arrays.sort(ast, new Comparator<float[]>() {
-            public int compare(float[] a, float[] b) { return Float.compare(b[2], a[2]); }
-        });
+        Arrays.sort(ast, FARTHEST_FIRST);
         for (int n = 0; n < ast.length; n++) {
             float[] k = ast[n];
             k[2] -= .006f + warp * .03f;
             k[3] += k[4] * .05f;
             float x = cx + k[0] / k[2] * 230, y = cy + k[1] / k[2] * 160, s = 14 / k[2];
             if (k[2] < .1f || x < -120 || x > 1080 || y < -120 || y > 720) { ast[n] = rock(1.2f); continue; }
-            float[] v = new float[20];
+            float[] v = rockOutline;
             for (int i = 0; i < 10; i++) {
                 v[i * 2] = cos(k[3] + i * .628f) * s * k[5 + i];
                 v[i * 2 + 1] = sin(k[3] + i * .628f) * s * k[5 + i];

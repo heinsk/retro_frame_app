@@ -28,6 +28,14 @@ No pide permisos ni usa internet.
 - **Deslizar a la izquierda:** animación anterior.
 - **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos) u ocultar el reloj.
 
+## Criterios de diseño
+
+La app está pensada para tabletas antiguas, así que toda animación nueva o modificada debe cumplir:
+
+1. **Ser ligera:** funcionar con fluidez en equipos con Android 6 o superior.
+2. **Cuidar la memoria:** no crear mapas de bits, degradados ni búferes grandes en cada cuadro;
+   se crean una vez y se reutilizan (ver `Painter`).
+
 ## Compilación
 
 **Android Studio:** abre la carpeta del proyecto y ejecuta el módulo `app`.

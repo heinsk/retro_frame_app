@@ -14,6 +14,11 @@ final class MathPlotScene extends CanvasScene {
         return true;
     }
 
+    private static final int MESH = 26;
+    // Buffers reused on every frame.
+    private final float[][][] pt = new float[MESH + 1][MESH + 1][2];
+    private final float[] l = new float[(MESH + 1) * 2];
+    private final float[] roseLine = new float[1002];
     private float[][] lorenzPts;
     private float t0 = -1;
     private static int hue(float h) {
@@ -23,9 +28,8 @@ final class MathPlotScene extends CanvasScene {
         return Color.rgb((int) ((r + m) * 255), (int) ((gg + m) * 255), (int) ((b + m) * 255));
     }
     private void surface(float t) {
-        int n = 26;
+        int n = MESH;
         float a = t * .35f;
-        float[][][] pt = new float[n + 1][n + 1][2];
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= n; j++) {
                 float u = (i / (float) n - .5f) * 16, v = (j / (float) n - .5f) * 16, r = (float) Math.hypot(u, v);
@@ -35,7 +39,6 @@ final class MathPlotScene extends CanvasScene {
                 pt[i][j][1] = 330 + (z * .42f - h) * s;
             }
         }
-        float[] l = new float[(n + 1) * 2];
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= n; j++) { l[j * 2] = pt[i][j][0]; l[j * 2 + 1] = pt[i][j][1]; }
             line(hue(180 + i * 140f / n), 2, l);
@@ -82,7 +85,7 @@ final class MathPlotScene extends CanvasScene {
         int[] cols = ints(PINK, YEL, CYAN);
         for (int m = 0; m < 3; m++) {
             float end = Math.min(1, u / 4) * 2 * PI;
-            float[] v = new float[1002];
+            float[] v = roseLine;
             for (int i = 0; i <= 500; i++) {
                 float q = end * i / 500, r = curves[m][1] * cos(curves[m][0] * q), o = q + t * (m % 2 > 0 ? -.3f : .3f);
                 v[i * 2] = cx + r * cos(o);

@@ -24,13 +24,14 @@ public class Painter {
      * Gradients hold native memory that old Android versions release late, so
      * they are cached. The least recently used one is dropped when full.
      */
-    private final Map<String, Shader> shaders = new LinkedHashMap<String, Shader>(64, .75f, true) {
+    private final Map<Long, Shader> shaders = new LinkedHashMap<Long, Shader>(64, .75f, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Shader> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<Long, Shader> eldest) {
             return size() > MAX_SHADERS;
         }
     };
-    private static final int MAX_SHADERS = 256;
+    private static final int MAX_SHADERS = 128;
+    private static final long PRIME = 1000003L;
     protected Canvas g;
     /** Global opacity applied to solid colors and shaders, 0..1. */
     protected float opacity = 1f;
@@ -75,7 +76,7 @@ public class Painter {
     }
     /** Linear gradient with evenly spaced colors. */
     protected Shader linear(float x0, float y0, float x1, float y1, int... c) {
-        String key = key('L', c, x0, y0, x1, y1);
+        long key = key('L', c, x0, y0, x1, y1);
         Shader shader = shaders.get(key);
         if (shader == null) {
             shader = new LinearGradient(x0, y0, x1, y1, c, null, Shader.TileMode.CLAMP);
@@ -85,7 +86,7 @@ public class Painter {
     }
     /** Radial gradient that starts at radius r0 and ends at r1. */
     protected Shader radial(float x, float y, float r0, float r1, int... c) {
-        String key = key('R', c, x, y, r0, r1);
+        long key = key('R', c, x, y, r0, r1);
         Shader shader = shaders.get(key);
         if (shader == null) {
             float[] stops = new float[c.length];
@@ -96,11 +97,15 @@ public class Painter {
         }
         return shader;
     }
-    private static String key(char type, int[] colors, float... geometry) {
-        StringBuilder key = new StringBuilder().append(type);
-        for (float value : geometry) key.append(':').append(value);
-        for (int color : colors) key.append('#').append(color);
-        return key.toString();
+    /** Hashes the gradient definition without building temporary strings. */
+    private static long key(char type, int[] colors, float x0, float y0, float x1, float y1) {
+        long key = type;
+        key = key * PRIME + Float.floatToIntBits(x0);
+        key = key * PRIME + Float.floatToIntBits(y0);
+        key = key * PRIME + Float.floatToIntBits(x1);
+        key = key * PRIME + Float.floatToIntBits(y1);
+        for (int color : colors) key = key * PRIME + color;
+        return key;
     }
 
     /**
