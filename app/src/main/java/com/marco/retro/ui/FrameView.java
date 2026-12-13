@@ -5,12 +5,13 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.os.SystemClock;
 import android.view.View;
+import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.player.ScenePlayer;
 import com.marco.retro.scene.Scene;
 import com.marco.retro.scene.SceneCatalog;
 
 /** Full-screen view that renders the active scene, letterboxed to keep its aspect ratio. */
-public final class FrameView extends View {
+public final class FrameView extends View implements SessionRecorder.Source {
     private static final long FRAME_MILLIS = 40;
     private static final long NAME_MILLIS = 2000;
 
@@ -21,12 +22,34 @@ public final class FrameView extends View {
     private long nameUntil;
     private boolean running;
     private boolean showClock = true;
+    private volatile long lastFrameAt = SystemClock.uptimeMillis();
+    private volatile int sceneChanges;
 
     public FrameView(Context context) {
         super(context);
         player = new ScenePlayer(SceneCatalog.size(), 30000, SystemClock.uptimeMillis());
         loadScene();
         nameUntil = 0;
+    }
+
+    @Override
+    public String sceneName() {
+        return getResources().getString(SceneCatalog.get(sceneIndex).nameRes);
+    }
+
+    @Override
+    public long lastFrameAt() {
+        return lastFrameAt;
+    }
+
+    @Override
+    public int sceneChanges() {
+        return sceneChanges;
+    }
+
+    @Override
+    public void redraw() {
+        postInvalidate();
     }
 
     public void next() {
@@ -50,6 +73,7 @@ public final class FrameView extends View {
 
     public void resume() {
         running = true;
+        lastFrameAt = SystemClock.uptimeMillis();
         player.restart(SystemClock.uptimeMillis());
         invalidate();
     }
@@ -68,6 +92,7 @@ public final class FrameView extends View {
             return;
         }
         sceneIndex = player.index();
+        sceneChanges++;
         scene = SceneCatalog.get(sceneIndex).create();
         nameUntil = SystemClock.uptimeMillis() + NAME_MILLIS;
     }
@@ -75,6 +100,7 @@ public final class FrameView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         long now = SystemClock.uptimeMillis();
+        lastFrameAt = now;
         canvas.drawColor(Color.BLACK);
         float scale = Math.min(getWidth() / (float) Scene.WIDTH, getHeight() / (float) Scene.HEIGHT);
         canvas.save();

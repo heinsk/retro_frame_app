@@ -1,10 +1,12 @@
 package com.marco.retro;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
+import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.settings.FrameSettings;
 import com.marco.retro.ui.FrameView;
 import com.marco.retro.ui.GestureController;
@@ -14,6 +16,7 @@ import com.marco.retro.ui.SettingsDialog;
 public final class MainActivity extends Activity implements GestureController.Listener {
     private FrameView frame;
     private FrameSettings settings;
+    private SessionRecorder recorder;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -24,6 +27,15 @@ public final class MainActivity extends Activity implements GestureController.Li
         frame.setOnTouchListener(new GestureController(this, this));
         applySettings();
         setContentView(frame);
+        recorder = new SessionRecorder(this, frame);
+        String report = recorder.takeReport();
+        if (report != null) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.report_title)
+                    .setMessage(report)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
         Toast.makeText(this, R.string.gesture_help, Toast.LENGTH_LONG).show();
     }
 
@@ -74,10 +86,12 @@ public final class MainActivity extends Activity implements GestureController.Li
     protected void onResume() {
         super.onResume();
         frame.resume();
+        recorder.start();
     }
 
     @Override
     protected void onPause() {
+        recorder.stop();
         frame.pause();
         super.onPause();
     }

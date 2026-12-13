@@ -7,6 +7,8 @@
     <string name="menu_show_clock">Mostrar reloj</string>
     <string name="menu_hide_clock">Ocultar reloj</string>
 
+    <string name="report_title">Informe del último cierre</string>
+
     <string-array name="interval_labels">
         <item>15 segundos</item>
         <item>30 segundos</item>
