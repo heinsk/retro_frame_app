@@ -1,6 +1,8 @@
 package com.marco.retro.render;
 
 import android.graphics.*;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -18,6 +20,17 @@ public class Painter {
     protected final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     protected final Path path = new Path();
     protected final RectF oval = new RectF();
+    /**
+     * Gradients hold native memory that old Android versions release late, so
+     * they are cached. The least recently used one is dropped when full.
+     */
+    private final Map<String, Shader> shaders = new LinkedHashMap<String, Shader>(64, .75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Shader> eldest) {
+            return size() > MAX_SHADERS;
+        }
+    };
+    private static final int MAX_SHADERS = 256;
     protected Canvas g;
     /** Global opacity applied to solid colors and shaders, 0..1. */
     protected float opacity = 1f;
@@ -62,15 +75,52 @@ public class Painter {
     }
     /** Linear gradient with evenly spaced colors. */
     protected Shader linear(float x0, float y0, float x1, float y1, int... c) {
-        return new LinearGradient(x0, y0, x1, y1, c, null, Shader.TileMode.CLAMP);
+        String key = key('L', c, x0, y0, x1, y1);
+        Shader shader = shaders.get(key);
+        if (shader == null) {
+            shader = new LinearGradient(x0, y0, x1, y1, c, null, Shader.TileMode.CLAMP);
+            shaders.put(key, shader);
+        }
+        return shader;
     }
     /** Radial gradient that starts at radius r0 and ends at r1. */
     protected Shader radial(float x, float y, float r0, float r1, int... c) {
-        float[] stops = new float[c.length];
-        float s = Math.min(0.99f, r0 / r1);
-        for (int i = 0; i < c.length; i++) stops[i] = s + (1 - s) * i / (c.length - 1);
-        return new RadialGradient(x, y, Math.max(1f, r1), c, stops, Shader.TileMode.CLAMP);
+        String key = key('R', c, x, y, r0, r1);
+        Shader shader = shaders.get(key);
+        if (shader == null) {
+            float[] stops = new float[c.length];
+            float s = Math.min(0.99f, r0 / r1);
+            for (int i = 0; i < c.length; i++) stops[i] = s + (1 - s) * i / (c.length - 1);
+            shader = new RadialGradient(x, y, Math.max(1f, r1), c, stops, Shader.TileMode.CLAMP);
+            shaders.put(key, shader);
+        }
+        return shader;
     }
+    private static String key(char type, int[] colors, float... geometry) {
+        StringBuilder key = new StringBuilder().append(type);
+        for (float value : geometry) key.append(':').append(value);
+        for (int color : colors) key.append('#').append(color);
+        return key.toString();
+    }
+
+    /**
+     * Rounds a changing size to a step, so that animated gradients reuse a few
+     * cached shaders instead of creating one per frame.
+     */
+    protected static float snap(float value, float step) {
+        return Math.round(value / step) * step;
+    }
+
+    /** Moves the origin, so a moving shape can use a constant (cached) gradient. */
+    protected void pushOrigin(float x, float y) {
+        g.save();
+        g.translate(x, y);
+    }
+
+    protected void popOrigin() {
+        g.restore();
+    }
+
     private Path trace(float[] v) {
         path.reset();
         path.moveTo(v[0], v[1]);

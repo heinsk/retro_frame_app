@@ -31,13 +31,16 @@ final class CityScene extends CanvasScene {
             int k = o[3];
             float px = ((o[0] - off) % span + span) % span - 160, top = 470 - h;
             if (px > 960 || px + w < 0) continue;
-            Paint q = isNear ? fill(linear(px, 0, px + w, 0, 0xFF16264F, 0xFF0A1330, 0xFF060B1E)) : base(0xFF1C2259);
-            if (k == 1) g.drawPath(closed(px, 470, px, top + 34, px + w, top, px + w, 470), q);
+            // Each tower is drawn from its own origin so its gradient is constant.
+            pushOrigin(px, 0);
+            Paint q = isNear ? fill(linear(0, 0, w, 0, 0xFF16264F, 0xFF0A1330, 0xFF060B1E)) : base(0xFF1C2259);
+            if (k == 1) g.drawPath(closed(0, 470, 0, top + 34, w, top, w, 470), q);
             else if (k == 2) {
-                g.drawRect(px, top + 40, px + w, 470, q);
-                g.drawRect(px + w * .18f, top, px + w * .82f, top + 41, q);
-            } else if (k == 3) g.drawPath(closed(px, 470, px + w * .1f, top + 26, px + w / 2, top, px + w * .9f, top + 26, px + w, 470), q);
-            else g.drawRect(px, top, px + w, 470, q);
+                g.drawRect(0, top + 40, w, 470, q);
+                g.drawRect(w * .18f, top, w * .82f, top + 41, q);
+            } else if (k == 3) g.drawPath(closed(0, 470, w * .1f, top + 26, w / 2, top, w * .9f, top + 26, w, 470), q);
+            else g.drawRect(0, top, w, 470, q);
+            popOrigin();
             for (float y = top + 48; y < 458; y += 12) {
                 box(px + w * .12f, y, w * .76f, 4, isNear ? 0xFF1B335C : 0xFF262F6C);
                 for (int s = 0; s < 5; s++)
@@ -76,7 +79,7 @@ final class CityScene extends CanvasScene {
         poly(linear(316, 0, 700, 0, rgb(.65f, 255, 255, 230), rgb(0, 255, 255, 230)), 312, 43, 700, 34, 700, 68, 312, 49);
         ellipseFill(540, 82, 250, 10, 0, rgb(.14f, 255, 240, 180));
         ellipseFill(160, 82, 180, 8, 0, withAlpha(.38f, PINK));
-        float f = 34 + random() * 30;
+        float f = snap(34 + random() * 30, 5);
         poly(linear(-f, 0, 0, 0, rgb(0, 45, 110, 255), 0xFF7FE9FF, WHITE), 2, 50, -f, 55, 2, 60);
         float[] body = floats(0, 58, 2, 30, 34, 27, 92, 20, 136, 4, 176, 3, 222, 26, 288, 36, 322, 49, 318, 60, 296, 64, 14, 64);
         poly(linear(0, 2, 0, 64, 0xFFFF9A8A, 0xFFFF2448, 0xFFB80A3C, 0xFF4A0220), body);

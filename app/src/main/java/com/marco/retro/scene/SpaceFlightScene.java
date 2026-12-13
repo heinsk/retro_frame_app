@@ -5,7 +5,8 @@ import android.graphics.Canvas;
 
 /** Fighter formation and carrier above a planet. */
 final class SpaceFlightScene extends CanvasScene {
-    private Bitmap nebula;
+    /** Background painted once and reused, to avoid reallocating it. */
+    private static Bitmap nebula;
     private float[][] dust, rocks;
     private void buildSpace() {
         nebula = Bitmap.createBitmap(640, 400, Bitmap.Config.ARGB_8888);
@@ -23,12 +24,17 @@ final class SpaceFlightScene extends CanvasScene {
             box(random() * 640, random() * 400, s, s, withAlpha(.15f + random() * .6f, 0xFFDCEBFF));
         }
         g = keep;
+    }
+
+    private void buildParticles() {
         dust = new float[70][];
         for (int i = 0; i < 70; i++) dust[i] = floats(random() * 640, random() * 400, .3f + random());
         rocks = new float[0][];
     }
     private void glow(float x, float y, float rad, int c) {
-        disc(x, y, rad, radial(x, y, 0, rad, withAlpha(.9f, c), withAlpha(.25f, c), withAlpha(0, c)));
+        pushOrigin(x, y);
+        disc(0, 0, rad, radial(0, 0, 0, rad, withAlpha(.9f, c), withAlpha(.25f, c), withAlpha(0, c)));
+        popOrigin();
     }
     private void fighter(float x, float y, float s, float roll, float t) {
         g.save();
@@ -37,8 +43,10 @@ final class SpaceFlightScene extends CanvasScene {
         g.scale(s, s);
         additive = true;
         for (int dyy = -9; dyy <= 9; dyy += 18) {
-            float len = 150 + random() * 25;
-            poly(linear(-48 - len, 0, -48, 0, rgb(0, 0, 90, 255), rgb(.55f, 40, 170, 255)), -48, dyy - 4, -48 - len, dyy, -48, dyy + 4);
+            float len = snap(150 + random() * 25, 5);
+            pushOrigin(-48, dyy);
+            poly(linear(-len, 0, 0, 0, rgb(0, 0, 90, 255), rgb(.55f, 40, 170, 255)), 0, -4, -len, 0, 0, 4);
+            popOrigin();
             glow(-48, dyy, 17, 0xFF5AC8FF);
             disc(-48, dyy, 3.5f, WHITE);
         }
@@ -82,6 +90,7 @@ final class SpaceFlightScene extends CanvasScene {
     @Override
     void render(float t) {
         if (nebula == null) buildSpace();
+        if (dust == null) buildParticles();
         float dx = sin(t * .23f) * 14, ddy = cos(t * .31f) * 8;
         oval.set(-20 + dx * .5f, -12 + ddy * .5f, 660 + dx * .5f, 413 + ddy * .5f);
         g.drawBitmap(nebula, null, oval, base(WHITE));
@@ -90,12 +99,16 @@ final class SpaceFlightScene extends CanvasScene {
         glow(sx, sy, 120, 0xFF78AAFF);
         glow(sx, sy, 40, 0xFFFFF0DC);
         disc(sx, sy, 9, WHITE);
-        line(linear(sx - 190, 0, sx + 190, 0, rgb(0, 80, 160, 255), rgb(.8f, 190, 225, 255), rgb(0, 80, 160, 255)), 2,
-                sx - 190, sy, sx + 190, sy);
+        pushOrigin(sx, sy);
+        line(linear(-190, 0, 190, 0, rgb(0, 80, 160, 255), rgb(.8f, 190, 225, 255), rgb(0, 80, 160, 255)), 2,
+                -190, 0, 190, 0);
+        popOrigin();
         float[][] flare = {{.45f, 14}, {.75f, 30}, {1.3f, 10}, {1.6f, 44}};
         for (float[] q : flare) disc(sx + (320 - sx) * q[0], sy + (200 - sy) * q[0], q[1], rgb(.07f, 110, 150, 255));
         float px = 250 + dx * 1.5f, py = 840 + ddy, pr = 520;
-        disc(px, py, pr + 34, radial(px, py, pr - 6, pr + 34, rgb(.75f, 70, 170, 255), rgb(.2f, 40, 100, 255), 0));
+        pushOrigin(px, py);
+        disc(0, 0, pr + 34, radial(0, 0, pr - 6, pr + 34, rgb(.75f, 70, 170, 255), rgb(.2f, 40, 100, 255), 0));
+        popOrigin();
         additive = false;
         g.save();
         clipCircle(px, py, pr);

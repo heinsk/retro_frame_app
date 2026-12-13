@@ -52,7 +52,9 @@ final class CassetteScene extends CanvasScene {
         g.clipRect(188, 165, 452, 241);
         float[][] reels = {{232, 38 - q * 14}, {408, 24 + q * 14}};
         for (float[] d : reels) {
-            disc(d[0], 203, d[1], radial(d[0], 203, 8, d[1], 0xFF2A170E, 0xFF6B3F28, 0xFF2A170E));
+            pushOrigin(d[0], 203);
+            disc(0, 0, d[1], radial(0, 0, 8, snap(d[1], 2), 0xFF2A170E, 0xFF6B3F28, 0xFF2A170E));
+            popOrigin();
             for (int rad = 20; rad < d[1]; rad += 4) ring(d[0], 203, rad, rgb(.12f, 255, 200, 150), 1);
         }
         roundRect(284, 184, 72, 38, 4, base(rgb(.35f, 120, 80, 60)));

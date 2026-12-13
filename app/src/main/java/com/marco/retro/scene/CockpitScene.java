@@ -28,7 +28,9 @@ final class CockpitScene extends CanvasScene {
         int[] nc = ints(rgb(.35f, 120, 40, 170), rgb(.3f, 20, 100, 170), rgb(.2f, 200, 60, 110));
         for (int i = 0; i < 3; i++) {
             float x = neb[i][0] + cx - 480, y = neb[i][1] + cy - 220;
-            disc(x, y, neb[i][2], radial(x, y, 0, neb[i][2], nc[i], withAlpha(0, nc[i])));
+            pushOrigin(x, y);
+            disc(0, 0, neb[i][2], radial(0, 0, 0, neb[i][2], nc[i], withAlpha(0, nc[i])));
+            popOrigin();
         }
         for (float[] s : cs) {
             float o = s[2];
@@ -38,19 +40,28 @@ final class CockpitScene extends CanvasScene {
             seg(cx + s[0] / oz * 260, cy + s[1] / oz * 170, cx + s[0] / s[2] * 260 + 1, cy + s[1] / s[2] * 170,
                     warp > .3f ? 0xFFBFE0FF : withAlpha(1.1f - s[2], WHITE), 1 + (1 - s[2]) * 2.5f);
         }
-        if (warp > .05f) disc(cx, cy, 260, radial(cx, cy, 0, 260, rgb(warp * .7f, 200, 230, 255), rgb(0, 40, 90, 255)));
+        if (warp > .05f) {
+            pushOrigin(cx, cy);
+            opacity = warp * .7f;
+            disc(0, 0, 260, radial(0, 0, 0, 260, rgb(1, 200, 230, 255), rgb(0, 40, 90, 255)));
+            opacity = 1;
+            popOrigin();
+        }
         if (warp < .5f) {
             opacity = 1 - warp * 2;
             float px = cx + 260, py = cy - 60;
-            g.save();
-            clipCircle(px, py, 105);
-            box(px - 105, py - 105, 210, 210, radial(px - 45, py - 45, 8, 150, 0xFFBFE8FF, 0xFF2A6FB8, 0xFF050B22));
-            g.restore();
+            pushOrigin(px, py);
+            clipCircle(0, 0, 105);
+            box(-105, -105, 210, 210, radial(-45, -45, 8, 150, 0xFFBFE8FF, 0xFF2A6FB8, 0xFF050B22));
+            popOrigin();
             ring(px, py, 108, rgb(.35f, 120, 200, 255), 6);
-            disc(cx + 110, cy - 135, 18, radial(cx + 103, cy - 142, 2, 26, 0xFFEEEEEE, 0xFF333333));
+            pushOrigin(cx + 110, cy - 135);
+            disc(0, 0, 18, radial(-7, -7, 2, 26, 0xFFEEEEEE, 0xFF333333));
+            popOrigin();
             float mx = cx - 230 + sin(t * .2f) * 25, my = cy - 40;
-            poly(linear(mx, my - 25, mx, my + 25, 0xFF8B93A8, 0xFF232838), mx - 130, my + 8, mx - 20, my - 18,
-                    mx + 90, my - 6, mx + 120, my + 6, mx + 20, my + 20);
+            pushOrigin(mx, my);
+            poly(linear(0, -25, 0, 25, 0xFF8B93A8, 0xFF232838), -130, 8, -20, -18, 90, -6, 120, 6, 20, 20);
+            popOrigin();
             poly(0xFF3A4258, mx - 30, my - 16, mx - 14, my - 34, mx + 22, my - 32, mx + 28, my - 13);
             for (int i = 0; i < 12; i++) box(mx - 80 + i * 13, my + 4, 4, 2, (i + (int) (t * 2)) % 5 > 0 ? 0xFFFFE9A8 : 0xFF444444);
             opacity = 1;
@@ -66,10 +77,13 @@ final class CockpitScene extends CanvasScene {
             if (k[2] < .1f || x < -120 || x > 1080 || y < -120 || y > 720) { ast[n] = rock(1.2f); continue; }
             float[] v = new float[20];
             for (int i = 0; i < 10; i++) {
-                v[i * 2] = x + cos(k[3] + i * .628f) * s * k[5 + i];
-                v[i * 2 + 1] = y + sin(k[3] + i * .628f) * s * k[5 + i];
+                v[i * 2] = cos(k[3] + i * .628f) * s * k[5 + i];
+                v[i * 2 + 1] = sin(k[3] + i * .628f) * s * k[5 + i];
             }
-            poly(radial(x - s * .4f, y - s * .4f, 1, s * 1.6f, 0xFF9A8F86, 0xFF4A4240, 0xFF141113), v);
+            float size = Math.max(4, snap(s, 4));
+            pushOrigin(x, y);
+            poly(radial(-size * .4f, -size * .4f, 1, size * 1.6f, 0xFF9A8F86, 0xFF4A4240, 0xFF141113), v);
+            popOrigin();
             disc(x + cos(k[3]) * s * .35f, y + sin(k[3]) * s * .35f, s * .18f, withAlpha(.35f, 0xFF000000));
         }
     }
@@ -162,8 +176,10 @@ final class CockpitScene extends CanvasScene {
             float x = k > 0 ? 648 : 312, d = sin(t * .5f + k) * 14;
             seg(x, 600, x + d, 516, 0xFF05060A, 26);
             seg(x, 600, x + d, 516, 0xFF4A5265, 14);
-            float[] grip = floats(x + d - 17, 522, x + d - 20, 474, x + d - 8, 458, x + d + 12, 460, x + d + 19, 478, x + d + 15, 522);
-            poly(linear(x + d - 20, 0, x + d + 20, 0, 0xFF111111, 0xFF666F85, 0xFF111111), grip);
+            pushOrigin(x + d, 0);
+            poly(linear(-20, 0, 20, 0, 0xFF111111, 0xFF666F85, 0xFF111111),
+                    -17, 522, -20, 474, -8, 458, 12, 460, 19, 478, 15, 522);
+            popOrigin();
             disc(x + d + (k > 0 ? -7 : 7), 470, 6, 0xFFFF3B3B);
         }
     }
