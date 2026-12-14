@@ -40,4 +40,6 @@
     <string name="scene_cassette">Casete</string>
     <string name="scene_assistant">Asistente holográfico</string>
     <string name="scene_math_plots">Gráficas matemáticas</string>
+    <string name="scene_arcade">Arcade espacial</string>
+    <string name="scene_maze">Laberinto neón</string>
 </resources>

@@ -21,6 +21,8 @@ No pide permisos ni usa internet.
 | 11 | Casete | Cinta girando con medidores y notas musicales. |
 | 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
 | 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
+| 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
+| 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
 
 ## Selección de animaciones
 

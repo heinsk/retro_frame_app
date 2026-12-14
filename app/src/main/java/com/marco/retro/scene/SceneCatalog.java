@@ -97,6 +97,18 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new MathPlotScene();
                 }
+            },
+            new Entry(R.string.scene_arcade) {
+                @Override
+                public Scene create() {
+                    return new ArcadeScene();
+                }
+            },
+            new Entry(R.string.scene_maze) {
+                @Override
+                public Scene create() {
+                    return new MazeScene();
+                }
             }
     };
 
