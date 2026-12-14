@@ -43,4 +43,5 @@
     <string name="scene_arcade">Arcade espacial</string>
     <string name="scene_maze">Laberinto neón</string>
     <string name="scene_shapes">Figuras flotantes</string>
+    <string name="scene_resources">Monitor holográfico</string>
 </resources>

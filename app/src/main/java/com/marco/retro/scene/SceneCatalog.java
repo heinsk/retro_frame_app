@@ -1,6 +1,8 @@
 package com.marco.retro.scene;
 
 import com.marco.retro.R;
+import com.marco.retro.stats.ResourceSnapshot;
+import com.marco.retro.stats.ResourceSource;
 
 /**
  * Ordered list of the available animations. To add one, create a
@@ -18,6 +20,16 @@ public final class SceneCatalog {
         /** @return a new instance with fresh animation state. */
         public abstract Scene create();
     }
+
+    /** Replaced by the real monitor when the app starts. */
+    private static ResourceSource resources = new ResourceSource() {
+        private final ResourceSnapshot empty = new ResourceSnapshot();
+
+        @Override
+        public ResourceSnapshot latest() {
+            return empty;
+        }
+    };
 
     private static final Entry[] ENTRIES = {
             new Entry(R.string.scene_matrix) {
@@ -115,10 +127,21 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new ShapesScene();
                 }
+            },
+            new Entry(R.string.scene_resources) {
+                @Override
+                public Scene create() {
+                    return new ResourceMonitorScene(resources);
+                }
             }
     };
 
     private SceneCatalog() {
+    }
+
+    /** Sets where the resource monitor gets its data; call before creating scenes. */
+    public static void useResources(ResourceSource source) {
+        resources = source;
     }
 
     /** @return the opening animation, which is not part of the rotation. */

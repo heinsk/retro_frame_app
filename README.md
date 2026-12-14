@@ -24,6 +24,7 @@ No pide permisos ni usa internet.
 | 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
 | 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
 | 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
+| 17 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
 
 ## Inicio
 
@@ -83,6 +84,7 @@ app/src/main/java/com/marco/retro/
 ├── diagnostics/        Informe del último cierre inesperado
 ├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
 ├── render/             Primitivas de dibujo sobre Canvas
+├── stats/              Lectura de los recursos del equipo
 ├── scene/              Una clase por animación y su catálogo
 ├── settings/           Preferencias guardadas
 └── ui/                 Vista, selección, gestos, menú y reloj

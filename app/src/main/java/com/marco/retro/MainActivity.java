@@ -12,6 +12,7 @@ import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.player.Playlist;
 import com.marco.retro.scene.SceneCatalog;
 import com.marco.retro.settings.FrameSettings;
+import com.marco.retro.stats.SystemMonitor;
 import com.marco.retro.ui.FrameView;
 import com.marco.retro.ui.GestureController;
 import com.marco.retro.ui.IntroView;
@@ -35,6 +36,7 @@ public final class MainActivity extends Activity implements GestureController.Li
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         settings = new FrameSettings(this);
+        SceneCatalog.useResources(new SystemMonitor(this));
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));
         applySettings();
