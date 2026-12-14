@@ -80,7 +80,10 @@ public final class SelectionScreen {
         LinearLayout header = new LinearLayout(context);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.addView(titles, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        header.addView(start, new LinearLayout.LayoutParams(dp(180), dp(64)));
+        // Kept in from the edge: touches near the border fail on some old tablets.
+        LinearLayout.LayoutParams startPlace = new LinearLayout.LayoutParams(dp(180), dp(64));
+        startPlace.rightMargin = context.getResources().getDisplayMetrics().widthPixels / 8;
+        header.addView(start, startPlace);
         root.addView(header);
 
         ScrollView scroll = new ScrollView(context);
