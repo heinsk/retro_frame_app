@@ -10,8 +10,8 @@ android {
         applicationId 'com.marco.retro'
         minSdk 23        // Android 6.0, the target tablet.
         targetSdk 23
-        versionCode 12
-        versionName '12.0-diag'
+        versionCode 13
+        versionName '13.0-diag'
     }
 
     compileOptions {

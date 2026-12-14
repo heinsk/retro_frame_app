@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.os.Debug;
 import android.os.SystemClock;
 import android.view.View;
 import com.marco.retro.diagnostics.SessionRecorder;
@@ -33,6 +34,14 @@ public final class FrameView extends View implements SessionRecorder.Source {
     private final Canvas bufferCanvas = new Canvas(buffer);
     private final Paint bufferPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Rect target = new Rect();
+    /** Diagnostic timings shown on screen; remove once the start-up pause is fixed. */
+    private long requestedAt;
+    private long startWait;
+    private long firstPaint;
+    private long worstPaint;
+    private long lastPaint;
+    private long statsAt;
+    private String stats = "";
     private Scene scene;
     private int sceneIndex = -1;
     private long nameUntil;
@@ -96,6 +105,10 @@ public final class FrameView extends View implements SessionRecorder.Source {
 
     public void resume() {
         running = true;
+        requestedAt = SystemClock.uptimeMillis();
+        firstPaint = -1;
+        worstPaint = 0;
+        statsAt = 0;
         lastFrameAt = SystemClock.uptimeMillis();
         player.restart(SystemClock.uptimeMillis());
         invalidate();
@@ -125,7 +138,11 @@ public final class FrameView extends View implements SessionRecorder.Source {
     protected void onDraw(Canvas canvas) {
         long now = SystemClock.uptimeMillis();
         lastFrameAt = now;
+        if (firstPaint < 0) {
+            startWait = now - requestedAt;
+        }
         paintFrame(now);
+        measure(now);
         float scale = Math.min(getWidth() / (float) Scene.WIDTH, getHeight() / (float) Scene.HEIGHT);
         int width = Math.round(Scene.WIDTH * scale);
         int height = Math.round(Scene.HEIGHT * scale);
@@ -142,6 +159,21 @@ public final class FrameView extends View implements SessionRecorder.Source {
         }
     }
 
+    private void measure(long startedAt) {
+        long end = SystemClock.uptimeMillis();
+        lastPaint = end - startedAt;
+        if (firstPaint < 0) {
+            firstPaint = lastPaint;
+        } else {
+            worstPaint = Math.max(worstPaint, lastPaint);
+        }
+        if (end - statsAt >= 1000) {
+            statsAt = end;
+            stats = "espera " + startWait + " ms · 1er cuadro " + firstPaint + " ms · cuadro " + lastPaint
+                    + " ms (máx " + worstPaint + ") · nativa " + Debug.getNativeHeapAllocatedSize() / 1048576 + " MB";
+        }
+    }
+
     private void paintFrame(long now) {
         buffer.eraseColor(Color.BLACK);
         // Wrap the clock every hour to keep float precision.
@@ -152,5 +184,6 @@ public final class FrameView extends View implements SessionRecorder.Source {
         if (now < nameUntil) {
             overlay.drawName(bufferCanvas, getResources().getString(SceneCatalog.get(sceneIndex).nameRes));
         }
+        overlay.drawStats(bufferCanvas, stats);
     }
 }
