@@ -3,6 +3,7 @@ package com.marco.retro;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -13,10 +14,11 @@ import com.marco.retro.scene.SceneCatalog;
 import com.marco.retro.settings.FrameSettings;
 import com.marco.retro.ui.FrameView;
 import com.marco.retro.ui.GestureController;
+import com.marco.retro.ui.IntroView;
 import com.marco.retro.ui.SelectionScreen;
 import com.marco.retro.ui.SettingsDialog;
 
-/** Single activity of the app: it switches between the selection screen and the animations. */
+/** Single activity of the app: it switches between intro, selection screen and animations. */
 public final class MainActivity extends Activity implements GestureController.Listener {
     private FrameView frame;
     private FrameSettings settings;
@@ -24,6 +26,8 @@ public final class MainActivity extends Activity implements GestureController.Li
     /** Selection screen while it is visible; null while animations play. */
     private SelectionScreen selection;
     private boolean reportOpen;
+    /** True until the opening animation ends. */
+    private boolean introPlaying;
     private boolean resumed;
 
     @Override
@@ -35,8 +39,31 @@ public final class MainActivity extends Activity implements GestureController.Li
         frame.setOnTouchListener(new GestureController(this, this));
         applySettings();
         recorder = new SessionRecorder(this, frame);
-        showSelection(true);
-        showReport(recorder.takeReport());
+        showIntro(recorder.takeReport());
+    }
+
+    private void showIntro(final String report) {
+        introPlaying = true;
+        setContentView(new IntroView(this, versionName(), new Runnable() {
+            @Override
+            public void run() {
+                introPlaying = false;
+                showSelection(true);
+                showReport(report);
+                if (resumed && !reportOpen) {
+                    selection.resume();
+                }
+            }
+        }));
+    }
+
+    private String versionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException impossible) {
+            // The package asked for is the one that is running.
+            throw new IllegalStateException(impossible);
+        }
     }
 
     /** Shows how the previous session ended; the countdown waits until it is closed. */
@@ -149,6 +176,9 @@ public final class MainActivity extends Activity implements GestureController.Li
     protected void onResume() {
         super.onResume();
         resumed = true;
+        if (introPlaying) {
+            return;
+        }
         if (selection == null) {
             frame.resume();
             recorder.start();
@@ -160,11 +190,13 @@ public final class MainActivity extends Activity implements GestureController.Li
     @Override
     protected void onPause() {
         resumed = false;
-        if (selection == null) {
-            recorder.stop();
-            frame.pause();
-        } else {
-            selection.pause();
+        if (!introPlaying) {
+            if (selection == null) {
+                recorder.stop();
+                frame.pause();
+            } else {
+                selection.pause();
+            }
         }
         super.onPause();
     }

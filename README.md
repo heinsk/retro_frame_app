@@ -25,6 +25,10 @@ No pide permisos ni usa internet.
 | 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
 | 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
 
+## Inicio
+
+Una animación de unos 3 segundos muestra el nombre y la versión; un toque la salta.
+
 ## Selección de animaciones
 
 Al abrir la app eliges qué animaciones se muestran; la elección se guarda. Si no tocas la

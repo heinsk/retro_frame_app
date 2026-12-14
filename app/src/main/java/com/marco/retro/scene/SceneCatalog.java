@@ -121,6 +121,15 @@ public final class SceneCatalog {
     private SceneCatalog() {
     }
 
+    /** @return the opening animation, which is not part of the rotation. */
+    public static Scene intro(String version) {
+        return new IntroScene(version);
+    }
+
+    public static float introSeconds() {
+        return IntroScene.SECONDS;
+    }
+
     public static int size() {
         return ENTRIES.length;
     }
