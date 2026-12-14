@@ -41,6 +41,8 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
 1. **Ser ligera:** funcionar con fluidez en equipos con Android 6 o superior.
 2. **Cuidar la memoria:** no crear mapas de bits, degradados ni búferes grandes en cada cuadro;
    se crean una vez y se reutilizan (ver `Painter`).
+3. **Dibujar por software:** cada cuadro se pinta en un único mapa de bits reutilizado, porque la
+   aceleración gráfica hacía crecer la memoria nativa en la tableta con Android 6 (ver `FrameView`).
 
 ## Compilación
 

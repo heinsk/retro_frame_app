@@ -36,12 +36,6 @@ final class Overlay {
         canvas.drawText(time, Scene.WIDTH - MARGIN, onTop ? 44 : Scene.HEIGHT - MARGIN, paint);
     }
 
-    void drawStats(Canvas canvas, String stats) {
-        paint.setTextSize(18);
-        paint.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText(stats, MARGIN, 56, paint);
-    }
-
     void drawName(Canvas canvas, String name) {
         paint.setTextSize(22);
         paint.setTextAlign(Paint.Align.LEFT);
