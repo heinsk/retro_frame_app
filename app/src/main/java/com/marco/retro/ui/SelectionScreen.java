@@ -70,8 +70,18 @@ public final class SelectionScreen {
         int padding = dp(24);
         root.setPadding(padding, padding, padding, padding);
 
-        root.addView(label(R.string.app_name, CYAN, 22));
-        root.addView(label(R.string.selection_title, VIOLET, 16));
+        // The start button lives at the top, away from the system bar area and
+        // from the countdown text, which changes while the screen is touched.
+        start = startButton();
+        LinearLayout titles = new LinearLayout(context);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.addView(label(R.string.app_name, CYAN, 22));
+        titles.addView(label(R.string.selection_title, VIOLET, 16));
+        LinearLayout header = new LinearLayout(context);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(titles, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        header.addView(start, new LinearLayout.LayoutParams(dp(180), dp(64)));
+        root.addView(header);
 
         ScrollView scroll = new ScrollView(context);
         scroll.addView(grid(selected));
@@ -84,19 +94,30 @@ public final class SelectionScreen {
         status = new TextView(context);
         status.setTextColor(YELLOW);
         status.setGravity(Gravity.END);
-        status.setPadding(0, 0, dp(16), 0);
+        status.setSingleLine();
         actions.addView(status, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        start = new Button(context);
-        start.setText(R.string.selection_start);
-        start.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
-        actions.addView(start);
         root.addView(actions);
         refresh();
+    }
+
+    private Button startButton() {
+        final Button button = new Button(context);
+        button.setText(R.string.selection_start);
+        button.setTextSize(18);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Confirm the touch first, then start on the next loop pass.
+                button.setText(R.string.selection_starting);
+                button.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        finish();
+                    }
+                });
+            }
+        });
+        return button;
     }
 
     public View view() {
