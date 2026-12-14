@@ -48,12 +48,17 @@ public final class SystemMonitor implements ResourceSource {
     @Override
     public ResourceSnapshot latest() {
         long now = SystemClock.uptimeMillis();
-        if (!busy && now - requestedAt >= PERIOD_MILLIS) {
+        if (!worker.isShutdown() && !busy && now - requestedAt >= PERIOD_MILLIS) {
             requestedAt = now;
             busy = true;
             worker.execute(sample);
         }
         return latest;
+    }
+
+    /** Ends the background thread; the monitor cannot be used afterwards. */
+    public void close() {
+        worker.shutdown();
     }
 
     private ResourceSnapshot read(ResourceSnapshot previous) {

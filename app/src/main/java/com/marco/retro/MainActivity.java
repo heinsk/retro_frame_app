@@ -24,6 +24,7 @@ public final class MainActivity extends Activity implements GestureController.Li
     private FrameView frame;
     private FrameSettings settings;
     private SessionRecorder recorder;
+    private SystemMonitor monitor;
     /** Selection screen while it is visible; null while animations play. */
     private SelectionScreen selection;
     private boolean reportOpen;
@@ -36,7 +37,8 @@ public final class MainActivity extends Activity implements GestureController.Li
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         settings = new FrameSettings(this);
-        SceneCatalog.useResources(new SystemMonitor(this));
+        monitor = new SystemMonitor(this);
+        SceneCatalog.useResources(monitor);
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));
         applySettings();
@@ -172,6 +174,13 @@ public final class MainActivity extends Activity implements GestureController.Li
         if (hasFocus) {
             hideSystemBars();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        monitor.close();
+        recorder.close();
+        super.onDestroy();
     }
 
     @Override

@@ -34,6 +34,7 @@ public final class SessionRecorder {
 
     private final SharedPreferences store;
     private final Source source;
+    private final Thread.UncaughtExceptionHandler previousHandler;
     private Thread monitor;
     private long startedAt;
     private static final int HISTORY_SIZE = 14;
@@ -44,15 +45,20 @@ public final class SessionRecorder {
     public SessionRecorder(Context context, Source source) {
         this.store = context.getSharedPreferences("session", Context.MODE_PRIVATE);
         this.source = source;
-        final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        previousHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(Thread thread, Throwable error) {
                 String trace = Log.getStackTraceString(error);
                 store.edit().putString(PROBLEM, "ERROR\n" + trace.substring(0, Math.min(1500, trace.length()))).commit();
-                previous.uncaughtException(thread, error);
+                previousHandler.uncaughtException(thread, error);
             }
         });
+    }
+
+    /** Restores the previous error handler, which releases this screen. */
+    public void close() {
+        Thread.setDefaultUncaughtExceptionHandler(previousHandler);
     }
 
     /** @return the report of an abnormal end of the previous session, or null. */
