@@ -25,7 +25,7 @@ No pide permisos ni usa internet.
 | 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
 | 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
 | 17 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
-| 18 | Guardia neón | Juego de pelea de avance lateral en pixel art, con diseños originales. |
+| 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 
 ## Inicio
 
