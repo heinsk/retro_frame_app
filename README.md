@@ -67,7 +67,8 @@ Si tienes instalada una versión firmada con otra llave, desinstálala primero.
 
 ```
 app/src/main/java/com/marco/retro/
-├── MainActivity.java   Une la vista, los gestos y los ajustes
+├── MainActivity.java   Une la selección, las animaciones, los gestos y los ajustes
+├── diagnostics/        Informe del último cierre inesperado
 ├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── scene/              Una clase por animación y su catálogo
