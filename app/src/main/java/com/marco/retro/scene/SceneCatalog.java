@@ -133,6 +133,12 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new ResourceMonitorScene(resources);
                 }
+            },
+            new Entry(R.string.scene_brawler) {
+                @Override
+                public Scene create() {
+                    return new BrawlerScene();
+                }
             }
     };
 
