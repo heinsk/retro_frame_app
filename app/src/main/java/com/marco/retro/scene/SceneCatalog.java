@@ -32,6 +32,12 @@ public final class SceneCatalog {
     };
 
     private static final Entry[] ENTRIES = {
+            new Entry(R.string.scene_resources) {
+                @Override
+                public Scene create() {
+                    return new ResourceMonitorScene(resources);
+                }
+            },
             new Entry(R.string.scene_matrix) {
                 @Override
                 public Scene create() {
@@ -126,12 +132,6 @@ public final class SceneCatalog {
                 @Override
                 public Scene create() {
                     return new ShapesScene();
-                }
-            },
-            new Entry(R.string.scene_resources) {
-                @Override
-                public Scene create() {
-                    return new ResourceMonitorScene(resources);
                 }
             },
             new Entry(R.string.scene_brawler) {

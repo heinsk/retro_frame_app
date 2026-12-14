@@ -8,23 +8,23 @@ No pide permisos ni usa internet.
 
 | # | Animación | Descripción |
 |---|-----------|-------------|
-| 1 | Matrix | Lluvia de caracteres verdes. |
-| 2 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
-| 3 | Estrellas | Viaje a través de estrellas de colores. |
-| 4 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo. |
-| 5 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
-| 6 | Túnel | Cuadros de neón que giran y forman un túnel. |
-| 7 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
-| 8 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
-| 9 | Vuelo espacial | Cazas en formación y nave nodriza sobre un planeta. |
-| 10 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
-| 11 | Casete | Cinta girando con medidores y notas musicales. |
-| 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
-| 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
-| 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
-| 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
-| 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
-| 17 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
+| 1 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
+| 2 | Matrix | Lluvia de caracteres verdes. |
+| 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
+| 4 | Estrellas | Viaje a través de estrellas de colores. |
+| 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo. |
+| 6 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
+| 7 | Túnel | Cuadros de neón que giran y forman un túnel. |
+| 8 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
+| 9 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
+| 10 | Vuelo espacial | Cazas en formación y nave nodriza sobre un planeta. |
+| 11 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
+| 12 | Casete | Cinta girando con medidores y notas musicales. |
+| 13 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
+| 14 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
+| 15 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
+| 16 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
+| 17 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 
 ## Inicio
