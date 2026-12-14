@@ -22,11 +22,17 @@ No pide permisos ni usa internet.
 | 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
 | 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
 
+## Selección de animaciones
+
+Al abrir la app eliges qué animaciones se muestran; la elección se guarda. Si no tocas la
+pantalla en 10 segundos, comienzan solas.
+
 ## Controles
 
 - **Toque o deslizar a la derecha:** siguiente animación.
 - **Deslizar a la izquierda:** animación anterior.
-- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos) u ocultar el reloj.
+- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj
+  o elegir las animaciones.
 
 ## Criterios de diseño
 
@@ -66,7 +72,7 @@ app/src/main/java/com/marco/retro/
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── scene/              Una clase por animación y su catálogo
 ├── settings/           Preferencias guardadas
-└── ui/                 Vista, gestos, menú y reloj
+└── ui/                 Vista, selección, gestos, menú y reloj
 ```
 
 Para agregar una animación: crea una clase en `scene/`, regístrala en `SceneCatalog`
