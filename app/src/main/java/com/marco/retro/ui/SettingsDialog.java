@@ -13,17 +13,21 @@ public final class SettingsDialog {
     private final Context context;
     private final FrameSettings settings;
     private final Runnable onChange;
+    private final Runnable onChooseScenes;
 
-    public SettingsDialog(Context context, FrameSettings settings, Runnable onChange) {
+    public SettingsDialog(Context context, FrameSettings settings, Runnable onChange,
+            Runnable onChooseScenes) {
         this.context = context;
         this.settings = settings;
         this.onChange = onChange;
+        this.onChooseScenes = onChooseScenes;
     }
 
     public void show() {
         String[] items = {
                 context.getString(R.string.menu_interval),
-                context.getString(settings.showClock() ? R.string.menu_hide_clock : R.string.menu_show_clock)
+                context.getString(settings.showClock() ? R.string.menu_hide_clock : R.string.menu_show_clock),
+                context.getString(R.string.menu_choose_scenes)
         };
         new AlertDialog.Builder(context)
                 .setTitle(R.string.app_name)
@@ -32,6 +36,8 @@ public final class SettingsDialog {
                     public void onClick(DialogInterface dialog, int which) {
                         if (which == 0) {
                             showIntervals();
+                        } else if (which == 2) {
+                            onChooseScenes.run();
                         } else {
                             settings.setShowClock(!settings.showClock());
                             onChange.run();

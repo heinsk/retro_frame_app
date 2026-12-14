@@ -7,6 +7,18 @@
     <string name="menu_show_clock">Mostrar reloj</string>
     <string name="menu_hide_clock">Ocultar reloj</string>
 
+    <string name="menu_choose_scenes">Elegir animaciones…</string>
+    <string name="selection_title">Elige las animaciones que quieres ver</string>
+    <string name="selection_all">Todas</string>
+    <string name="selection_none">Ninguna</string>
+    <string name="selection_start">Iniciar</string>
+    <string name="selection_starting">Iniciando…</string>
+    <string name="selection_empty">Elige al menos una</string>
+    <string name="selection_count">Elegidas: %1$d</string>
+    <string name="selection_countdown">Elegidas: %1$d · inicia en %2$d s</string>
+
+    <string name="report_title">Informe del último cierre</string>
+
     <string-array name="interval_labels">
         <item>15 segundos</item>
         <item>30 segundos</item>
@@ -28,4 +40,7 @@
     <string name="scene_cassette">Casete</string>
     <string name="scene_assistant">Asistente holográfico</string>
     <string name="scene_math_plots">Gráficas matemáticas</string>
+    <string name="scene_arcade">Arcade espacial</string>
+    <string name="scene_maze">Laberinto neón</string>
+    <string name="scene_shapes">Figuras flotantes</string>
 </resources>

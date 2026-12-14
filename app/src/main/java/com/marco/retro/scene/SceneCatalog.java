@@ -97,10 +97,37 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new MathPlotScene();
                 }
+            },
+            new Entry(R.string.scene_arcade) {
+                @Override
+                public Scene create() {
+                    return new ArcadeScene();
+                }
+            },
+            new Entry(R.string.scene_maze) {
+                @Override
+                public Scene create() {
+                    return new MazeScene();
+                }
+            },
+            new Entry(R.string.scene_shapes) {
+                @Override
+                public Scene create() {
+                    return new ShapesScene();
+                }
             }
     };
 
     private SceneCatalog() {
+    }
+
+    /** @return the opening animation, which is not part of the rotation. */
+    public static Scene intro(String version) {
+        return new IntroScene(version);
+    }
+
+    public static float introSeconds() {
+        return IntroScene.SECONDS;
     }
 
     public static int size() {

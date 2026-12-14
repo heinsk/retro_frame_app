@@ -1,19 +1,34 @@
 package com.marco.retro;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
+import com.marco.retro.diagnostics.SessionRecorder;
+import com.marco.retro.player.Playlist;
+import com.marco.retro.scene.SceneCatalog;
 import com.marco.retro.settings.FrameSettings;
 import com.marco.retro.ui.FrameView;
 import com.marco.retro.ui.GestureController;
+import com.marco.retro.ui.IntroView;
+import com.marco.retro.ui.SelectionScreen;
 import com.marco.retro.ui.SettingsDialog;
 
-/** Single screen of the app: it only wires the view, gestures and settings together. */
+/** Single activity of the app: it switches between intro, selection screen and animations. */
 public final class MainActivity extends Activity implements GestureController.Listener {
     private FrameView frame;
     private FrameSettings settings;
+    private SessionRecorder recorder;
+    /** Selection screen while it is visible; null while animations play. */
+    private SelectionScreen selection;
+    private boolean reportOpen;
+    /** True until the opening animation ends. */
+    private boolean introPlaying;
+    private boolean resumed;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -23,8 +38,87 @@ public final class MainActivity extends Activity implements GestureController.Li
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));
         applySettings();
+        recorder = new SessionRecorder(this, frame);
+        showIntro(recorder.takeReport());
+    }
+
+    private void showIntro(final String report) {
+        introPlaying = true;
+        setContentView(new IntroView(this, versionName(), new Runnable() {
+            @Override
+            public void run() {
+                introPlaying = false;
+                showSelection(true);
+                showReport(report);
+                if (resumed && !reportOpen) {
+                    selection.resume();
+                }
+            }
+        }));
+    }
+
+    private String versionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException impossible) {
+            // The package asked for is the one that is running.
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    /** Shows how the previous session ended; the countdown waits until it is closed. */
+    private void showReport(String report) {
+        if (report == null) {
+            return;
+        }
+        reportOpen = true;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.report_title)
+                .setMessage(report)
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override
+                    public void onDismiss(DialogInterface dialog) {
+                        reportOpen = false;
+                        if (resumed && selection != null) {
+                            selection.resume();
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void showSelection(boolean autoStart) {
+        final String[] names = sceneKeys();
+        selection = new SelectionScreen(this, settings.selection(names), autoStart,
+                new SelectionScreen.Listener() {
+                    @Override
+                    public void onStartAnimations(boolean[] selected) {
+                        settings.setSelection(names, selected);
+                        showAnimations(selected);
+                    }
+                });
+        setContentView(selection.view());
+    }
+
+    private void showAnimations(boolean[] selected) {
+        selection = null;
+        frame.setPlaylist(Playlist.of(selected));
         setContentView(frame);
+        if (resumed) {
+            frame.resume();
+            recorder.start();
+        }
         Toast.makeText(this, R.string.gesture_help, Toast.LENGTH_LONG).show();
+    }
+
+    /** Stable identifiers of the animations, used to save the selection. */
+    private String[] sceneKeys() {
+        String[] keys = new String[SceneCatalog.size()];
+        for (int i = 0; i < keys.length; i++) {
+            keys[i] = getResources().getResourceEntryName(SceneCatalog.get(i).nameRes);
+        }
+        return keys;
     }
 
     @Override
@@ -45,6 +139,14 @@ public final class MainActivity extends Activity implements GestureController.Li
                 applySettings();
                 hideSystemBars();
             }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                recorder.stop();
+                frame.pause();
+                showSelection(false);
+                hideSystemBars();
+            }
         }).show();
     }
 
@@ -54,7 +156,7 @@ public final class MainActivity extends Activity implements GestureController.Li
     }
 
     private void hideSystemBars() {
-        frame.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
@@ -73,12 +175,29 @@ public final class MainActivity extends Activity implements GestureController.Li
     @Override
     protected void onResume() {
         super.onResume();
-        frame.resume();
+        resumed = true;
+        if (introPlaying) {
+            return;
+        }
+        if (selection == null) {
+            frame.resume();
+            recorder.start();
+        } else if (!reportOpen) {
+            selection.resume();
+        }
     }
 
     @Override
     protected void onPause() {
-        frame.pause();
+        resumed = false;
+        if (!introPlaying) {
+            if (selection == null) {
+                recorder.stop();
+                frame.pause();
+            } else {
+                selection.pause();
+            }
+        }
         super.onPause();
     }
 }

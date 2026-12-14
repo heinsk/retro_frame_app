@@ -5,28 +5,62 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.os.SystemClock;
 import android.view.View;
+import com.marco.retro.diagnostics.SessionRecorder;
+import com.marco.retro.player.Playlist;
 import com.marco.retro.player.ScenePlayer;
 import com.marco.retro.scene.Scene;
 import com.marco.retro.scene.SceneCatalog;
 
 /** Full-screen view that renders the active scene, letterboxed to keep its aspect ratio. */
-public final class FrameView extends View {
+public final class FrameView extends View implements SessionRecorder.Source {
     private static final long FRAME_MILLIS = 40;
     private static final long NAME_MILLIS = 2000;
 
-    private final ScenePlayer player;
+    private ScenePlayer player;
+    /** Catalog positions of the animations chosen by the user. */
+    private int[] playlist;
+    private long intervalMillis = 30000;
     private final Overlay overlay = new Overlay();
+    private final SceneSurface surface = new SceneSurface();
     private Scene scene;
     private int sceneIndex = -1;
     private long nameUntil;
     private boolean running;
     private boolean showClock = true;
+    private volatile long lastFrameAt = SystemClock.uptimeMillis();
+    private volatile int sceneChanges;
 
     public FrameView(Context context) {
         super(context);
-        player = new ScenePlayer(SceneCatalog.size(), 30000, SystemClock.uptimeMillis());
+        boolean[] none = new boolean[SceneCatalog.size()];
+        setPlaylist(Playlist.of(none));
+    }
+
+    /** Replaces the animations to play and starts from the first one. */
+    public void setPlaylist(int[] positions) {
+        playlist = positions;
+        player = new ScenePlayer(playlist.length, intervalMillis, SystemClock.uptimeMillis());
         loadScene();
-        nameUntil = 0;
+    }
+
+    @Override
+    public String sceneName() {
+        return getResources().getString(SceneCatalog.get(sceneIndex).nameRes);
+    }
+
+    @Override
+    public long lastFrameAt() {
+        return lastFrameAt;
+    }
+
+    @Override
+    public int sceneChanges() {
+        return sceneChanges;
+    }
+
+    @Override
+    public void redraw() {
+        postInvalidate();
     }
 
     public void next() {
@@ -40,7 +74,8 @@ public final class FrameView extends View {
     }
 
     public void setIntervalSeconds(int seconds) {
-        player.setInterval(seconds * 1000L, SystemClock.uptimeMillis());
+        intervalMillis = seconds * 1000L;
+        player.setInterval(intervalMillis, SystemClock.uptimeMillis());
     }
 
     public void setShowClock(boolean show) {
@@ -50,6 +85,7 @@ public final class FrameView extends View {
 
     public void resume() {
         running = true;
+        lastFrameAt = SystemClock.uptimeMillis();
         player.restart(SystemClock.uptimeMillis());
         invalidate();
     }
@@ -64,10 +100,12 @@ public final class FrameView extends View {
     }
 
     private void loadScene() {
-        if (sceneIndex == player.index()) {
+        int wanted = playlist[player.index()];
+        if (sceneIndex == wanted) {
             return;
         }
-        sceneIndex = player.index();
+        sceneIndex = wanted;
+        sceneChanges++;
         scene = SceneCatalog.get(sceneIndex).create();
         nameUntil = SystemClock.uptimeMillis() + NAME_MILLIS;
     }
@@ -75,12 +113,18 @@ public final class FrameView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         long now = SystemClock.uptimeMillis();
-        canvas.drawColor(Color.BLACK);
-        float scale = Math.min(getWidth() / (float) Scene.WIDTH, getHeight() / (float) Scene.HEIGHT);
-        canvas.save();
-        canvas.translate((getWidth() - Scene.WIDTH * scale) / 2, (getHeight() - Scene.HEIGHT * scale) / 2);
-        canvas.scale(scale, scale);
-        canvas.clipRect(0, 0, Scene.WIDTH, Scene.HEIGHT);
+        lastFrameAt = now;
+        paintFrame(surface.begin(), now);
+        surface.present(canvas, getWidth(), getHeight());
+        if (running) {
+            if (player.tick(now)) {
+                loadScene();
+            }
+            postInvalidateDelayed(FRAME_MILLIS);
+        }
+    }
+
+    private void paintFrame(Canvas canvas, long now) {
         // Wrap the clock every hour to keep float precision.
         scene.draw(canvas, (now % 3600000) / 1000f);
         if (showClock) {
@@ -88,13 +132,6 @@ public final class FrameView extends View {
         }
         if (now < nameUntil) {
             overlay.drawName(canvas, getResources().getString(SceneCatalog.get(sceneIndex).nameRes));
-        }
-        canvas.restore();
-        if (running) {
-            if (player.tick(now)) {
-                loadScene();
-            }
-            postInvalidateDelayed(FRAME_MILLIS);
         }
     }
 }

@@ -21,12 +21,25 @@ No pide permisos ni usa internet.
 | 11 | Casete | Cinta girando con medidores y notas musicales. |
 | 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
 | 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
+| 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
+| 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
+| 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
+
+## Inicio
+
+Una animación de unos 3 segundos muestra el nombre y la versión; un toque la salta.
+
+## Selección de animaciones
+
+Al abrir la app eliges qué animaciones se muestran; la elección se guarda. Si no tocas la
+pantalla en 10 segundos, comienzan solas.
 
 ## Controles
 
 - **Toque o deslizar a la derecha:** siguiente animación.
 - **Deslizar a la izquierda:** animación anterior.
-- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos) u ocultar el reloj.
+- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj
+  o elegir las animaciones.
 
 ## Criterios de diseño
 
@@ -35,6 +48,11 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
 1. **Ser ligera:** funcionar con fluidez en equipos con Android 6 o superior.
 2. **Cuidar la memoria:** no crear mapas de bits, degradados ni búferes grandes en cada cuadro;
    se crean una vez y se reutilizan (ver `Painter`).
+3. **Dibujar por software:** cada cuadro se pinta en un único mapa de bits reutilizado, porque la
+   aceleración gráfica hacía crecer la memoria nativa en la tableta con Android 6 (ver `FrameView`).
+
+Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
+degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
 
 ## Compilación
 
@@ -61,12 +79,13 @@ Si tienes instalada una versión firmada con otra llave, desinstálala primero.
 
 ```
 app/src/main/java/com/marco/retro/
-├── MainActivity.java   Une la vista, los gestos y los ajustes
+├── MainActivity.java   Une la selección, las animaciones, los gestos y los ajustes
+├── diagnostics/        Informe del último cierre inesperado
 ├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── scene/              Una clase por animación y su catálogo
 ├── settings/           Preferencias guardadas
-└── ui/                 Vista, gestos, menú y reloj
+└── ui/                 Vista, selección, gestos, menú y reloj
 ```
 
 Para agregar una animación: crea una clase en `scene/`, regístrala en `SceneCatalog`
