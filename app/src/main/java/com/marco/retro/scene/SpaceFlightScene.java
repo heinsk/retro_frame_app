@@ -1,10 +1,12 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 
 /** Fighter formation and carrier above a planet. */
 final class SpaceFlightScene extends CanvasScene {
+    private final String escort = string(R.string.space_escort);
     /** Background painted once and reused, to avoid reallocating it. */
     private static Bitmap nebula;
     private float[][] dust, rocks;
@@ -135,6 +137,6 @@ final class SpaceFlightScene extends CanvasScene {
         for (int i = -1; i <= 1; i += 2)
             for (int j = -1; j <= 1; j += 2)
                 line(hud, 1.2f, lx + i * 130, ly + j * 44, lx + i * 130, ly + j * 60, lx + i * 112, ly + j * 60);
-        text("ESCOLTA 01", lx - 130, ly - 66, withAlpha(.8f, 0xFF8FF4FF), 11);
+        text(escort, lx - 130, ly - 66, withAlpha(.8f, 0xFF8FF4FF), 11);
     }
 }

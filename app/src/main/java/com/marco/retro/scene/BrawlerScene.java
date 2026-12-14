@@ -1,12 +1,17 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Bitmap;
+import java.util.Locale;
 
 /**
  * Side-scrolling fighting game that plays itself, in the pixel style of 80s
  * arcades. It is drawn on a 160x100 grid, so each pixel covers 6x6 on screen.
  */
 final class BrawlerScene extends CanvasScene {
+    private final String title = string(R.string.scene_brawler).toUpperCase(Locale.getDefault());
+    private final String advance = string(R.string.brawler_advance);
+    private final String scoreLabel = string(R.string.score);
     private static final int WALK = 0, HIT = 1, WAIT = 2, FALL = 3;
     private static final int SPARKS = 8;
     private static final float SPARK_LIFE = .3f;
@@ -19,7 +24,7 @@ final class BrawlerScene extends CanvasScene {
     private int foeLife = 3, foeKind, defeated;
     private boolean landed;
     private int health = LIVES, score;
-    private String scoreText = "PUNTOS 000000";
+    private String scoreText = scoreLabel + " 000000";
 
     BrawlerScene() {
         super(6f);
@@ -85,7 +90,7 @@ final class BrawlerScene extends CanvasScene {
         hurt = .12f;
         sparkTime = SPARK_LIFE;
         score = (score + (foeLife <= 0 ? 250 : 50)) % 1000000;
-        scoreText = "PUNTOS " + String.valueOf(1000000 + score).substring(1);
+        scoreText = scoreLabel + " " + String.valueOf(1000000 + score).substring(1);
     }
 
     /** Rectangle snapped to the pixel grid. */
@@ -184,13 +189,13 @@ final class BrawlerScene extends CanvasScene {
     }
 
     private void hud() {
-        text("RETRO GUARDIAN", 4, 7, CYAN, 4.5f);
+        text(title, 4, 7, CYAN, 4.5f);
         for (int i = 0; i < LIVES; i++) {
             box(4 + i * 5, 9, 4, 5, i < health ? PINK : 0xFF3A1650);
         }
         text(scoreText, 62, 7, YEL, 4.5f);
         if (mode == WALK && clock % .8f < .5f) {
-            text("AVANZA ▶", 132, 48, WHITE, 4.5f);
+            text(advance, 132, 48, WHITE, 4.5f);
         }
     }
 }

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User interface texts in Spanish. -->
+<resources>
+    <string name="gesture_help">Toca o desliza a la derecha: siguiente. Izquierda: anterior. Mantén presionado: ajustes.</string>
+    <string name="menu_interval">Cambiar cada…</string>
+    <string name="menu_show_clock">Mostrar reloj</string>
+    <string name="menu_hide_clock">Ocultar reloj</string>
+
+    <string name="menu_choose_scenes">Elegir animaciones…</string>
+    <string name="selection_title">Elige las animaciones que quieres ver</string>
+    <string name="selection_all">Todas</string>
+    <string name="selection_none">Ninguna</string>
+    <string name="selection_start">Iniciar</string>
+    <string name="selection_starting">Iniciando…</string>
+    <string name="selection_empty">Elige al menos una</string>
+    <string name="selection_count">Elegidas: %1$d</string>
+    <string name="selection_countdown">Elegidas: %1$d · inicia en %2$d s</string>
+
+    <string name="report_title">Informe del último cierre</string>
+
+    <string-array name="interval_labels">
+        <item>15 segundos</item>
+        <item>30 segundos</item>
+        <item>1 minuto</item>
+        <item>5 minutos</item>
+        <item>10 minutos</item>
+    </string-array>
+
+    <string name="scene_matrix">Matrix</string>
+    <string name="scene_sunset">Atardecer</string>
+    <string name="scene_starfield">Estrellas</string>
+    <string name="scene_oscilloscope">Osciloscopio</string>
+    <string name="scene_equalizer">Ecualizador</string>
+    <string name="scene_tunnel">Túnel</string>
+    <string name="scene_city">Ciudad moderna</string>
+    <string name="scene_circuit">Circuito eléctrico</string>
+    <string name="scene_space_flight">Vuelo espacial</string>
+    <string name="scene_cockpit">Cabina</string>
+    <string name="scene_cassette">Casete</string>
+    <string name="scene_assistant">Asistente holográfico</string>
+    <string name="scene_math_plots">Gráficas matemáticas</string>
+    <string name="scene_arcade">Arcade espacial</string>
+    <string name="scene_maze">Laberinto neón</string>
+    <string name="scene_shapes">Figuras flotantes</string>
+    <string name="scene_resources">Monitor holográfico</string>
+    <string name="scene_brawler">Retro guardian</string>
+    <string name="circuit_sound">SONIDO</string>
+    <string name="assistant_hello">HOLA, TODOS LOS SISTEMAS EN LINEA</string>
+    <string name="assistant_waiting">EN ESPERA...</string>
+    <string name="assistant_signal">SEÑAL</string>
+    <string name="assistant_core">NUCLEO</string>
+    <string name="assistant_memory">MEMORIA</string>
+    <string name="assistant_network">RED</string>
+    <string name="assistant_sensors">SENSORES</string>
+    <string name="plot_surface">SUPERFICIE 3D</string>
+    <string name="plot_lorenz">ATRACTOR DE LORENZ</string>
+    <string name="plot_rose">CURVAS DE ROSA</string>
+    <string name="score">PUNTOS</string>
+    <string name="brawler_advance">AVANZA ▶</string>
+    <string name="cockpit_shields">ESCUDOS 98%</string>
+    <string name="cockpit_speed">VEL</string>
+    <string name="cockpit_energy">ENERGIA</string>
+    <string name="cockpit_jump">SALTO HIPERESPACIAL</string>
+    <string name="cockpit_cruise">CRUCERO</string>
+    <string name="maze_title">LABERINTO 01</string>
+    <string name="space_escort">ESCOLTA 01</string>
+    <string name="cassette_side">LADO A</string>
+    <string name="cassette_tape">C-60  CROMO</string>
+    <string name="cassette_mixtape">Mezcla ochentera</string>
+    <string name="cassette_left">IZQ</string>
+    <string name="cassette_right">DER</string>
+    <string name="monitor_ram">MEMORIA RAM</string>
+    <string name="monitor_storage">ALMACENAM.</string>
+    <string name="monitor_cpu">PROCESADOR</string>
+    <string name="monitor_battery">BATERÍA</string>
+    <string name="monitor_uptime">ENCENDIDA HACE</string>
+    <string name="monitor_app_memory">MEMORIA DE LA APP</string>
+    <string name="monitor_system">SISTEMA</string>
+    <string name="monitor_in_use">RAM EN USO</string>
+    <string name="monitor_history">HISTORIAL RAM</string>
+    <string name="monitor_stable">TODOS LOS SISTEMAS ESTABLES</string>
+    <string name="monitor_warning">ATENCIÓN: MEMORIA CASI LLENA</string>
+    <string name="unavailable">No disponible</string>
+    <string name="battery_plugged">conectada</string>
+    <string name="battery_in_use">en uso</string>
+    <string name="cores">%1$d núcleos</string>
+    <string name="gigabytes">%1$.1f de %2$.1f GB</string>
+    <string name="report_silent">La app se cerró sin avisar.</string>
+    <string name="report_state">Animación: %1$s\nTiempo abierta: %2$d s\nCambios: %3$d\nMemoria Java: %4$d de %5$d MB\nMemoria nativa: %6$d MB\nMemoria total (PSS): %7$d MB\n\nNativa por animación (MB):%8$s</string>
+    <string name="report_frozen">CONGELADA %1$d s\n</string>
+</resources>

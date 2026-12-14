@@ -1,4 +1,4 @@
-# Marco Retro
+# Retro Frame
 
 Aplicación para dar una segunda vida a tabletas Android antiguas (Android 6.0 o superior):
 muestra animaciones retro a pantalla completa, con reloj, como un marco decorativo.
@@ -55,6 +55,11 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
 
 Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
 degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
+
+## Idiomas
+
+Los textos siguen el idioma del equipo: español o, para cualquier otro, inglés. Los textos en
+inglés están en `res/values/strings.xml` y los de español en `res/values-es/strings.xml`.
 
 ## Compilación
 

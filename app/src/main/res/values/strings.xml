@@ -1,48 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- User interface texts (Spanish). -->
+<!-- Default texts (English); Spanish is in values-es. -->
 <resources>
-    <string name="app_name">Marco Retro</string>
-    <string name="gesture_help">Toca o desliza a la derecha: siguiente. Izquierda: anterior. Mantén presionado: ajustes.</string>
-    <string name="menu_interval">Cambiar cada…</string>
-    <string name="menu_show_clock">Mostrar reloj</string>
-    <string name="menu_hide_clock">Ocultar reloj</string>
+    <string name="app_name" translatable="false">Retro Frame</string>
+    <string name="title_first" translatable="false">RETRO</string>
+    <string name="title_second" translatable="false">FRAME</string>
+    <string name="gesture_help">Tap or swipe right: next. Swipe left: previous. Long press: settings.</string>
+    <string name="menu_interval">Change every…</string>
+    <string name="menu_show_clock">Show clock</string>
+    <string name="menu_hide_clock">Hide clock</string>
 
-    <string name="menu_choose_scenes">Elegir animaciones…</string>
-    <string name="selection_title">Elige las animaciones que quieres ver</string>
-    <string name="selection_all">Todas</string>
-    <string name="selection_none">Ninguna</string>
-    <string name="selection_start">Iniciar</string>
-    <string name="selection_starting">Iniciando…</string>
-    <string name="selection_empty">Elige al menos una</string>
-    <string name="selection_count">Elegidas: %1$d</string>
-    <string name="selection_countdown">Elegidas: %1$d · inicia en %2$d s</string>
+    <string name="menu_choose_scenes">Choose animations…</string>
+    <string name="selection_title">Choose the animations you want to see</string>
+    <string name="selection_all">All</string>
+    <string name="selection_none">None</string>
+    <string name="selection_start">Start</string>
+    <string name="selection_starting">Starting…</string>
+    <string name="selection_empty">Choose at least one</string>
+    <string name="selection_count">Selected: %1$d</string>
+    <string name="selection_countdown">Selected: %1$d · starts in %2$d s</string>
 
-    <string name="report_title">Informe del último cierre</string>
+    <string name="report_title">Report of the last shutdown</string>
 
     <string-array name="interval_labels">
-        <item>15 segundos</item>
-        <item>30 segundos</item>
-        <item>1 minuto</item>
-        <item>5 minutos</item>
-        <item>10 minutos</item>
+        <item>15 seconds</item>
+        <item>30 seconds</item>
+        <item>1 minute</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
     </string-array>
 
     <string name="scene_matrix">Matrix</string>
-    <string name="scene_sunset">Atardecer</string>
-    <string name="scene_starfield">Estrellas</string>
-    <string name="scene_oscilloscope">Osciloscopio</string>
-    <string name="scene_equalizer">Ecualizador</string>
-    <string name="scene_tunnel">Túnel</string>
-    <string name="scene_city">Ciudad moderna</string>
-    <string name="scene_circuit">Circuito eléctrico</string>
-    <string name="scene_space_flight">Vuelo espacial</string>
-    <string name="scene_cockpit">Cabina</string>
-    <string name="scene_cassette">Casete</string>
-    <string name="scene_assistant">Asistente holográfico</string>
-    <string name="scene_math_plots">Gráficas matemáticas</string>
-    <string name="scene_arcade">Arcade espacial</string>
-    <string name="scene_maze">Laberinto neón</string>
-    <string name="scene_shapes">Figuras flotantes</string>
-    <string name="scene_resources">Monitor holográfico</string>
+    <string name="scene_sunset">Sunset</string>
+    <string name="scene_starfield">Starfield</string>
+    <string name="scene_oscilloscope">Oscilloscope</string>
+    <string name="scene_equalizer">Equalizer</string>
+    <string name="scene_tunnel">Tunnel</string>
+    <string name="scene_city">Modern city</string>
+    <string name="scene_circuit">Electric circuit</string>
+    <string name="scene_space_flight">Space flight</string>
+    <string name="scene_cockpit">Cockpit</string>
+    <string name="scene_cassette">Cassette</string>
+    <string name="scene_assistant">Holographic assistant</string>
+    <string name="scene_math_plots">Math plots</string>
+    <string name="scene_arcade">Space arcade</string>
+    <string name="scene_maze">Neon maze</string>
+    <string name="scene_shapes">Floating shapes</string>
+    <string name="scene_resources">Holographic monitor</string>
     <string name="scene_brawler">Retro guardian</string>
+    <string name="circuit_sound">SOUND</string>
+    <string name="assistant_hello">HELLO, ALL SYSTEMS ONLINE</string>
+    <string name="assistant_waiting">STANDING BY...</string>
+    <string name="assistant_signal">SIGNAL</string>
+    <string name="assistant_core">CORE</string>
+    <string name="assistant_memory">MEMORY</string>
+    <string name="assistant_network">NETWORK</string>
+    <string name="assistant_sensors">SENSORS</string>
+    <string name="plot_surface">3D SURFACE</string>
+    <string name="plot_lorenz">LORENZ ATTRACTOR</string>
+    <string name="plot_rose">ROSE CURVES</string>
+    <string name="score">SCORE</string>
+    <string name="brawler_advance">GO ▶</string>
+    <string name="cockpit_shields">SHIELDS 98%</string>
+    <string name="cockpit_speed">SPD</string>
+    <string name="cockpit_energy">ENERGY</string>
+    <string name="cockpit_jump">HYPERSPACE JUMP</string>
+    <string name="cockpit_cruise">CRUISING</string>
+    <string name="maze_title">MAZE 01</string>
+    <string name="space_escort">ESCORT 01</string>
+    <string name="cassette_side">SIDE A</string>
+    <string name="cassette_tape">C-60  CHROME</string>
+    <string name="cassette_mixtape">80s Mixtape</string>
+    <string name="cassette_left">L</string>
+    <string name="cassette_right">R</string>
+    <string name="monitor_ram">RAM MEMORY</string>
+    <string name="monitor_storage">STORAGE</string>
+    <string name="monitor_cpu">PROCESSOR</string>
+    <string name="monitor_battery">BATTERY</string>
+    <string name="monitor_uptime">UPTIME</string>
+    <string name="monitor_app_memory">APP MEMORY</string>
+    <string name="monitor_system">SYSTEM</string>
+    <string name="monitor_in_use">RAM IN USE</string>
+    <string name="monitor_history">RAM HISTORY</string>
+    <string name="monitor_stable">ALL SYSTEMS STABLE</string>
+    <string name="monitor_warning">WARNING: MEMORY ALMOST FULL</string>
+    <string name="unavailable">Not available</string>
+    <string name="battery_plugged">plugged in</string>
+    <string name="battery_in_use">on battery</string>
+    <string name="cores">%1$d cores</string>
+    <string name="gigabytes">%1$.1f of %2$.1f GB</string>
+    <string name="report_silent">The app closed without warning.</string>
+    <string name="report_state">Animation: %1$s\nTime open: %2$d s\nChanges: %3$d\nJava memory: %4$d of %5$d MB\nNative memory: %6$d MB\nTotal memory (PSS): %7$d MB\n\nNative per animation (MB):%8$s</string>
+    <string name="report_frozen">FROZEN %1$d s\n</string>
 </resources>

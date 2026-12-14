@@ -1,5 +1,6 @@
 package com.marco.retro.stats;
 
+import com.marco.retro.R;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
@@ -95,20 +96,20 @@ public final class SystemMonitor implements ResourceSource {
         String line = firstLine("/proc/stat");
         now.cpuPercent = cpu.update(line);
         // Android 8 and newer do not let apps read the processor use.
-        now.cpuText = line == null ? "No disponible" : processor;
+        now.cpuText = line == null ? context.getString(R.string.unavailable) : processor;
     }
 
     private void readBattery(ResourceSnapshot now) {
         Intent battery = context.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (battery == null) {
-            now.batteryText = "No disponible";
+            now.batteryText = context.getString(R.string.unavailable);
             return;
         }
         now.batteryPercent = percent(battery.getIntExtra(BatteryManager.EXTRA_LEVEL, 0),
                 battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100));
         boolean plugged = battery.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
         int temperature = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10;
-        now.batteryText = (plugged ? "conectada" : "en uso") + " · " + temperature + " °C";
+        now.batteryText = context.getString(plugged ? R.string.battery_plugged : R.string.battery_in_use) + " · " + temperature + " °C";
     }
 
     private static void addToHistory(ResourceSnapshot previous, ResourceSnapshot now) {
@@ -119,8 +120,8 @@ public final class SystemMonitor implements ResourceSource {
         now.historyCount = Math.min(size, previous.historyCount + 1);
     }
 
-    private static String describeProcessor() {
-        String text = Runtime.getRuntime().availableProcessors() + " núcleos";
+    private String describeProcessor() {
+        String text = context.getString(R.string.cores, Runtime.getRuntime().availableProcessors());
         String kilohertz = firstLine("/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq");
         if (kilohertz != null) {
             text += String.format(Locale.US, " · %.1f GHz", Long.parseLong(kilohertz.trim()) / 1e6f);
@@ -141,7 +142,7 @@ public final class SystemMonitor implements ResourceSource {
         return total <= 0 ? ResourceSnapshot.UNKNOWN : (int) (100 * part / total);
     }
 
-    private static String gigabytes(long used, long total) {
-        return String.format(Locale.US, "%.1f de %.1f GB", used / GIGABYTE, total / GIGABYTE);
+    private String gigabytes(long used, long total) {
+        return context.getString(R.string.gigabytes, used / GIGABYTE, total / GIGABYTE);
     }
 }

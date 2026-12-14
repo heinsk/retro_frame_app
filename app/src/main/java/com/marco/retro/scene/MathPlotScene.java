@@ -1,10 +1,17 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Color;
 import java.util.Locale;
 
 /** Cycles through a 3D surface, the Lorenz attractor and rose curves. */
 final class MathPlotScene extends CanvasScene {
+    private final String[] titles = {
+            string(R.string.plot_surface),
+            string(R.string.plot_lorenz),
+            string(R.string.plot_rose)};
+    private final String[] formulas = {"z = cos(1.2r - t) / (1 + r/4)", "x'=10(y-x)  y'=x(28-z)-y  z'=xy-8z/3",
+                "r = R cos(kθ)   k = 3, 4, 7"};
     MathPlotScene() {
         super(1f);
     }
@@ -105,9 +112,6 @@ final class MathPlotScene extends CanvasScene {
         for (int x = 0; x <= 960; x += 48) seg(x, 0, x, 600, withAlpha(.13f, VIO), 1);
         for (int y = 12; y <= 600; y += 48) seg(0, y, 960, y, withAlpha(.13f, VIO), 1);
         if (which == 0) surface(t); else if (which == 1) lorenz(t, u); else rose(t, u);
-        String[] titles = {"SUPERFICIE 3D", "ATRACTOR DE LORENZ", "CURVAS DE ROSA"};
-        String[] formulas = {"z = cos(1.2r - t) / (1 + r/4)", "x'=10(y-x)  y'=x(28-z)-y  z'=xy-8z/3",
-                "r = R cos(kθ)   k = 3, 4, 7"};
         text(titles[which], 30, 70, YEL, 28);
         text(formulas[which], 30, 102, CYAN, 18);
         text("> PLOT" + ((int) (t * 2) % 2 > 0 ? "_" : ""), 30, 576, 0xFF39FF14, 18);

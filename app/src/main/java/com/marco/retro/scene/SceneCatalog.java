@@ -145,6 +145,11 @@ public final class SceneCatalog {
     private SceneCatalog() {
     }
 
+    /** Sets where the scenes take their texts from; call before creating scenes. */
+    public static void useStrings(Strings strings) {
+        CanvasScene.strings = strings;
+    }
+
     /** Sets where the resource monitor gets its data; call before creating scenes. */
     public static void useResources(ResourceSource source) {
         resources = source;

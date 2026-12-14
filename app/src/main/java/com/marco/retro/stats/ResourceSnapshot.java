@@ -13,10 +13,10 @@ public final class ResourceSnapshot {
     public int storagePercent = UNKNOWN;
     public int cpuPercent = UNKNOWN;
     public int batteryPercent = UNKNOWN;
-    public String ramText = "leyendo...";
-    public String storageText = "leyendo...";
-    public String cpuText = "leyendo...";
-    public String batteryText = "leyendo...";
+    public String ramText = "--";
+    public String storageText = "--";
+    public String cpuText = "--";
+    public String batteryText = "--";
     public String uptimeText = "--";
     public String appMemoryText = "--";
     public String systemText = "Android";

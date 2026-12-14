@@ -1,24 +1,34 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 import com.marco.retro.stats.ResourceSnapshot;
 import com.marco.retro.stats.ResourceSource;
 
 /** Holographic display of the real use of the device resources. */
 final class ResourceMonitorScene extends CanvasScene {
+    private final String stable = string(R.string.monitor_stable);
+    private final String warning = string(R.string.monitor_warning);
+    private final String historyLabel = string(R.string.monitor_history);
+    private final String inUse = string(R.string.monitor_in_use);
+    private final String systemLabel = string(R.string.monitor_system);
+    private final String appLabel = string(R.string.monitor_app_memory);
+    private final String uptimeLabel = string(R.string.monitor_uptime);
+    private final String batteryLabel = string(R.string.monitor_battery);
+    private final String cpuLabel = string(R.string.monitor_cpu);
+    private final String storageLabel = string(R.string.monitor_storage);
+    private final String ramLabel = string(R.string.monitor_ram);
     private static final int HIGH_RAM = 85;
     private static final float CX = 320;
     private static final float CY = 165;
     /** Radius, width, turns per second and segments of each ring. */
     private static final float[][] RINGS = {{128, 3, .2f, 3}, {112, 8, -.5f, 5}, {94, 4, .9f, 2}, {78, 12, -.3f, 9}};
-    private static final String STABLE = "TODOS LOS SISTEMAS ESTABLES";
-    private static final String WARNING = "ATENCIÓN: MEMORIA CASI LLENA";
 
     private final ResourceSource source;
     private ResourceSnapshot shown;
     private String ramValue = "--", storageValue = "--", cpuValue = "--", batteryValue = "--";
     private String message = "";
-    private String fullMessage = STABLE;
+    private String fullMessage = stable;
 
     ResourceMonitorScene(ResourceSource source) {
         this.source = source;
@@ -32,14 +42,14 @@ final class ResourceMonitorScene extends CanvasScene {
         seg(0, 315, 640, 315, PINK, 2);
         rings(t);
         gauge(shown.ramPercent);
-        bar(40, "MEMORIA RAM", shown.ramPercent, ramValue, shown.ramText, PINK);
-        bar(110, "ALMACENAM.", shown.storagePercent, storageValue, shown.storageText, YEL);
-        bar(180, "PROCESADOR", shown.cpuPercent, cpuValue, shown.cpuText, CYAN);
-        bar(250, "BATERÍA", shown.batteryPercent, batteryValue, shown.batteryText, VIO);
+        bar(40, ramLabel, shown.ramPercent, ramValue, shown.ramText, PINK);
+        bar(110, storageLabel, shown.storagePercent, storageValue, shown.storageText, YEL);
+        bar(180, cpuLabel, shown.cpuPercent, cpuValue, shown.cpuText, CYAN);
+        bar(250, batteryLabel, shown.batteryPercent, batteryValue, shown.batteryText, VIO);
         history();
-        detail(154, "ENCENDIDA HACE", shown.uptimeText);
-        detail(202, "MEMORIA DE LA APP", shown.appMemoryText);
-        detail(250, "SISTEMA", shown.systemText);
+        detail(154, uptimeLabel, shown.uptimeText);
+        detail(202, appLabel, shown.appMemoryText);
+        detail(250, systemLabel, shown.systemText);
         typeMessage(t);
     }
 
@@ -53,7 +63,7 @@ final class ResourceMonitorScene extends CanvasScene {
         storageValue = percentText(snapshot.storagePercent);
         cpuValue = percentText(snapshot.cpuPercent);
         batteryValue = percentText(snapshot.batteryPercent);
-        fullMessage = snapshot.ramPercent > HIGH_RAM ? WARNING : STABLE;
+        fullMessage = snapshot.ramPercent > HIGH_RAM ? warning : stable;
     }
 
     private static String percentText(int percent) {
@@ -82,7 +92,7 @@ final class ResourceMonitorScene extends CanvasScene {
                     on ? (percent > HIGH_RAM ? PINK : CYAN) : 0xFF4B2A7A, 3);
         }
         center(ramValue, CX, CY + 8, WHITE, 32, Typeface.MONOSPACE);
-        center("RAM EN USO", CX, CY + 28, YEL, 11, Typeface.MONOSPACE);
+        center(inUse, CX, CY + 28, YEL, 11, Typeface.MONOSPACE);
     }
 
     private void bar(float y, String name, int percent, String value, String detail, int color) {
@@ -95,7 +105,7 @@ final class ResourceMonitorScene extends CanvasScene {
     }
 
     private void history() {
-        text("HISTORIAL RAM", 488, 40, YEL, 13);
+        text(historyLabel, 488, 40, YEL, 13);
         for (int i = 0; i <= 4; i++) {
             seg(488, 56 + i * 16, 622, 56 + i * 16, withAlpha(.25f, VIO), 1);
         }

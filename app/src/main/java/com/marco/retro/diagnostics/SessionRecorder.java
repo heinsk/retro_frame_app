@@ -1,5 +1,6 @@
 package com.marco.retro.diagnostics;
 
+import com.marco.retro.R;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Debug;
@@ -34,6 +35,7 @@ public final class SessionRecorder {
 
     private final SharedPreferences store;
     private final Source source;
+    private final Context context;
     private final Thread.UncaughtExceptionHandler previousHandler;
     private Thread monitor;
     private long startedAt;
@@ -45,6 +47,7 @@ public final class SessionRecorder {
     public SessionRecorder(Context context, Source source) {
         this.store = context.getSharedPreferences("session", Context.MODE_PRIVATE);
         this.source = source;
+        this.context = context.getApplicationContext();
         previousHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
@@ -70,7 +73,7 @@ public final class SessionRecorder {
         if (problem == null && !interrupted) {
             return null;
         }
-        return state + "\n" + (problem == null ? "La app se cerró sin avisar." : problem);
+        return state + "\n" + (problem == null ? context.getString(R.string.report_silent) : problem);
     }
 
     public void start() {
@@ -130,17 +133,13 @@ public final class SessionRecorder {
         Runtime runtime = Runtime.getRuntime();
         long now = SystemClock.uptimeMillis();
         remember(source.sceneName(), Debug.getNativeHeapAllocatedSize() / 1048576);
-        SharedPreferences.Editor editor = store.edit().putString(STATE, "Animación: " + source.sceneName()
-                + "\nTiempo abierta: " + (now - startedAt) / 1000 + " s"
-                + "\nCambios: " + source.sceneChanges()
-                + "\nMemoria Java: " + (runtime.totalMemory() - runtime.freeMemory()) / 1048576
-                + " de " + runtime.maxMemory() / 1048576 + " MB"
-                + "\nMemoria nativa: " + Debug.getNativeHeapAllocatedSize() / 1048576 + " MB"
-                + "\nMemoria total (PSS): " + Debug.getPss() / 1024 + " MB"
-                + "\n\nNativa por animación (MB):" + historyText());
+        SharedPreferences.Editor editor = store.edit().putString(STATE, context.getString(R.string.report_state,
+                source.sceneName(), (now - startedAt) / 1000, source.sceneChanges(),
+                (runtime.totalMemory() - runtime.freeMemory()) / 1048576, runtime.maxMemory() / 1048576,
+                Debug.getNativeHeapAllocatedSize() / 1048576, Debug.getPss() / 1024, historyText()));
         long silent = now - source.lastFrameAt();
         if (silent > FROZEN_AFTER) {
-            StringBuilder trace = new StringBuilder("CONGELADA " + silent / 1000 + " s\n");
+            StringBuilder trace = new StringBuilder(context.getString(R.string.report_frozen, silent / 1000));
             for (StackTraceElement element : Looper.getMainLooper().getThread().getStackTrace()) {
                 if (trace.length() < 1500) {
                     trace.append(element).append('\n');

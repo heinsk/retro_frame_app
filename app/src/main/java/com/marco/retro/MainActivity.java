@@ -11,6 +11,7 @@ import android.widget.Toast;
 import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.player.Playlist;
 import com.marco.retro.scene.SceneCatalog;
+import com.marco.retro.scene.Strings;
 import com.marco.retro.settings.FrameSettings;
 import com.marco.retro.stats.SystemMonitor;
 import com.marco.retro.ui.FrameView;
@@ -37,6 +38,12 @@ public final class MainActivity extends Activity implements GestureController.Li
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         settings = new FrameSettings(this);
+        SceneCatalog.useStrings(new Strings() {
+            @Override
+            public String get(int id) {
+                return getString(id);
+            }
+        });
         monitor = new SystemMonitor(this);
         SceneCatalog.useResources(monitor);
         frame = new FrameView(this);

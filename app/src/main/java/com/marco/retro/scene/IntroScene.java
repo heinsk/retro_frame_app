@@ -1,5 +1,6 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 
 /**
@@ -7,6 +8,8 @@ import android.graphics.Typeface;
  * scenes, its time starts at zero and it is played only once.
  */
 final class IntroScene extends CanvasScene {
+    private final String first = string(R.string.title_first);
+    private final String second = string(R.string.title_second);
     static final float SECONDS = 3.7f;
     private static final int STARS = 60;
     private static final int BACKGROUND = 0xFF0D0221;
@@ -67,10 +70,10 @@ final class IntroScene extends CanvasScene {
     /** The two words slide in from opposite sides, each with a colored shadow. */
     private void title(float arrived) {
         float left = 320 - (1 - arrived) * 640, right = 320 + (1 - arrived) * 640;
-        center("MARCO", left - 3, 100, CYAN, 62, bold);
-        center("MARCO", left, 97, WHITE, 62, bold);
-        center("RETRO", right + 3, 166, PINK, 62, bold);
-        center("RETRO", right, 163, WHITE, 62, bold);
+        center(first, left - 3, 100, CYAN, 62, bold);
+        center(first, left, 97, WHITE, 62, bold);
+        center(second, right + 3, 166, PINK, 62, bold);
+        center(second, right, 163, WHITE, 62, bold);
     }
 
     /** Fast start and soft landing, limited to the range 0..1. */

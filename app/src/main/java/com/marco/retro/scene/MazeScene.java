@@ -1,10 +1,12 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 /**
  * First-person walk through a neon maze whose walls show oscilloscope traces.
  * Walls are drawn as vertical strips, one ray each.
  */
 final class MazeScene extends CanvasScene {
+    private final String title = string(R.string.maze_title);
     private static final String[] MAP = {
             "###########", "#.........#", "#.###.###.#", "#.#.....#.#", "#.#.###.#.#", "#...#.....#",
             "###.#.#.###", "#.....#...#", "#.###.###.#", "#...#.....#", "###########"};
@@ -89,7 +91,7 @@ final class MazeScene extends CanvasScene {
         }
         walls(t, x, y, angle);
         map(x, y);
-        text("LABERINTO 01", 16, 44, CYAN, 16);
+        text(title, 16, 44, CYAN, 16);
     }
 
     private void walls(float t, float x, float y, float angle) {
