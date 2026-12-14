@@ -109,6 +109,12 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new MazeScene();
                 }
+            },
+            new Entry(R.string.scene_shapes) {
+                @Override
+                public Scene create() {
+                    return new ShapesScene();
+                }
             }
     };
 

@@ -23,6 +23,7 @@ No pide permisos ni usa internet.
 | 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
 | 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
 | 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
+| 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
 
 ## Selección de animaciones
 
