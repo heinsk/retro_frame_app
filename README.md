@@ -47,6 +47,9 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
 3. **Dibujar por software:** cada cuadro se pinta en un único mapa de bits reutilizado, porque la
    aceleración gráfica hacía crecer la memoria nativa en la tableta con Android 6 (ver `FrameView`).
 
+Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
+degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
+
 ## Compilación
 
 **Android Studio:** abre la carpeta del proyecto y ejecuta el módulo `app`.
