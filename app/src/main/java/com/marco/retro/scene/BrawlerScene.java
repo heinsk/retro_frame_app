@@ -184,7 +184,7 @@ final class BrawlerScene extends CanvasScene {
     }
 
     private void hud() {
-        text("GUARDIA", 4, 7, CYAN, 4.5f);
+        text("RETRO GUARDIAN", 4, 7, CYAN, 4.5f);
         for (int i = 0; i < LIVES; i++) {
             box(4 + i * 5, 9, 4, 5, i < health ? PINK : 0xFF3A1650);
         }
