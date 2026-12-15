@@ -124,9 +124,20 @@ public final class MainActivity extends Activity implements GestureController.Li
                 settings.music() != MusicChoice.OFF, autoStart,
                 new SelectionScreen.Listener() {
                     @Override
-                    public void onStartAnimations(boolean[] selected, boolean withMusic) {
-                        settings.setSelection(names, selected);
+                    public void onSelectionChanged(boolean[] selected, boolean withMusic) {
+                        // An empty choice is not kept: the automatic start needs something to play.
+                        for (boolean chosen : selected) {
+                            if (chosen) {
+                                settings.setSelection(names, selected);
+                                break;
+                            }
+                        }
                         saveMusic(withMusic);
+                    }
+
+                    @Override
+                    public void onStartAnimations(boolean[] selected, boolean withMusic) {
+                        onSelectionChanged(selected, withMusic);
                         showAnimations(selected);
                     }
                 });

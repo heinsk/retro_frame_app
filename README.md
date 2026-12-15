@@ -26,6 +26,7 @@ No pide permisos ni usa internet.
 | 16 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
 | 17 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
+| 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
 
 ## Inicio
 
@@ -33,7 +34,7 @@ Una animación de unos 3 segundos muestra el nombre y la versión; un toque la s
 
 ## Selección de animaciones
 
-Al abrir la app eliges qué animaciones se muestran; la elección se guarda. Si no tocas la
+Al abrir la app eliges qué animaciones se muestran; la elección se guarda en cuanto marcas o desmarcas una animación. Si no tocas la
 pantalla en 10 segundos, comienzan solas.
 
 ## Controles

@@ -99,4 +99,6 @@
     <string name="tune_highway">Night highway</string>
     <string name="selection_music">Music</string>
     <string name="music_by_animation">Match the animation</string>
+    <string name="scene_christmas">Retro Christmas</string>
+    <string name="christmas_greeting">MERRY CHRISTMAS</string>
 </resources>

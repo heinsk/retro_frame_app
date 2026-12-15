@@ -139,6 +139,12 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new BrawlerScene();
                 }
+            },
+            new Entry(R.string.scene_christmas) {
+                @Override
+                public Scene create() {
+                    return new ChristmasScene();
+                }
             }
     };
 

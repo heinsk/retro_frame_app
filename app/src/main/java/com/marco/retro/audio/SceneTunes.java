@@ -9,7 +9,7 @@ final class SceneTunes {
     static final String[] NAMES = {
             "matrix", "sunset", "starfield", "brawler", "oscilloscope", "equalizer",
             "tunnel", "city", "circuit", "space_flight", "cockpit", "cassette",
-            "assistant", "math_plots", "arcade", "maze", "shapes", "resources"};
+            "assistant", "math_plots", "arcade", "maze", "shapes", "resources", "christmas"};
 
     static final Tune[] ALL = {
             // matrix
@@ -102,5 +102,10 @@ final class SceneTunes {
                     2, new int[] {0, 1, 2, 3, 2, 1}, .055f, false, Tune.CALM, new int[][][] {
                     {{0, 67, 16}}, {{0, 67, 8}, {8, 67, 8}},
                     {{0, 67, 16}}, {{0, 65, 8}, {8, 65, 8}}}),
+            // christmas
+            new Tune(126, new int[][] {{36, 60, 64, 67}, {33, 57, 60, 64}, {41, 65, 69, 72}, {43, 67, 71, 74}},
+                    2, new int[] {0, 1, 2, 3, 2, 1}, .055f, true, Tune.PULSE, new int[][][] {
+                    {{0, 76, 2}, {2, 76, 2}, {4, 79, 4}, {8, 76, 2}, {10, 79, 2}, {12, 84, 4}}, {{0, 81, 3}, {3, 79, 1}, {4, 76, 4}, {8, 72, 4}, {12, 76, 4}},
+                    {{0, 77, 2}, {2, 81, 2}, {4, 84, 4}, {8, 81, 2}, {10, 77, 2}, {12, 81, 4}}, {{0, 79, 4}, {4, 83, 2}, {6, 81, 2}, {8, 79, 8}}}),
     };
 }

@@ -96,4 +96,6 @@
     <string name="tune_highway">Autopista nocturna</string>
     <string name="selection_music">Música</string>
     <string name="music_by_animation">Según la animación</string>
+    <string name="scene_christmas">Navidad retro</string>
+    <string name="christmas_greeting">FELIZ NAVIDAD</string>
 </resources>

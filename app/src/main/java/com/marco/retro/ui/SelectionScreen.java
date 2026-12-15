@@ -22,6 +22,9 @@ import com.marco.retro.scene.SceneCatalog;
 public final class SelectionScreen {
     /** Receives the choice made by the user, or the saved one when time runs out. */
     public interface Listener {
+        /** Called on every change, so the choice survives even if the app closes before starting. */
+        void onSelectionChanged(boolean[] selected, boolean withMusic);
+
         void onStartAnimations(boolean[] selected, boolean withMusic);
     }
 
@@ -113,6 +116,12 @@ public final class SelectionScreen {
         status.setSingleLine();
         actions.addView(status, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         root.addView(actions);
+        musicBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton button, boolean checked) {
+                save();
+            }
+        });
         refresh();
     }
 
@@ -164,11 +173,19 @@ public final class SelectionScreen {
 
     private void finish() {
         pause();
+        listener.onStartAnimations(selected(), musicBox.isChecked());
+    }
+
+    private boolean[] selected() {
         boolean[] selected = new boolean[boxes.length];
         for (int i = 0; i < boxes.length; i++) {
             selected[i] = boxes[i].isChecked();
         }
-        listener.onStartAnimations(selected, musicBox.isChecked());
+        return selected;
+    }
+
+    private void save() {
+        listener.onSelectionChanged(selected(), musicBox.isChecked());
     }
 
     private View grid(boolean[] selected) {
@@ -192,6 +209,7 @@ public final class SelectionScreen {
                 @Override
                 public void onCheckedChanged(CompoundButton button, boolean checked) {
                     refresh();
+                    save();
                 }
             });
             boxes[i] = box;
