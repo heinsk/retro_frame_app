@@ -12,11 +12,20 @@ final class ChristmasScene extends CanvasScene {
     private static final int FLAKES = 130, STARS = 80, PINES = 26, PINE_TIERS = 3, WAVE = 21;
     private static final int GREEN = 0xFF3CFF8F, RED = 0xFFFF2E5B, SNOW = 0xFFEAF6FF, DARK = 0xFF14082E;
     private static final int[] LIGHTS = {PINK, CYAN, YEL, VIO, RED};
+    /** Back mountain ridge as x, y pairs; the snow caps are cut from these same points. */
+    private static final float[] RIDGE = {0, 420, 90, 350, 150, 385, 300, 318, 420, 420, 520, 372, 650, 312, 770, 400,
+            860, 352, 960, 396};
+    /** Index of each snowy peak in {@link #RIDGE} and how far its snow reaches down. */
+    private static final int[] PEAKS = {1, 3, 6, 8};
+    private static final float[] SNOW_DEPTH = {32, 44, 48, 34};
+    private static final float SNOW_REACH = 62;
 
     /** Random layout, created once. */
     private final float[] flakes = new float[FLAKES * 4], stars = new float[STARS * 2];
     /** The forest never moves, so its outlines are built once. */
     private final Path forest = new Path(), forestRim = new Path();
+    /** Snow on each peak, built once from {@link #RIDGE}. */
+    private final float[][] caps = new float[PEAKS.length][];
     /** Reused outline of one aurora ribbon. */
     private final float[] ribbon = new float[WAVE * 4];
     private final Typeface bold = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD);
@@ -37,6 +46,7 @@ final class ChristmasScene extends CanvasScene {
             stars[i] = random() * 960;
             stars[i + 1] = random() * 320;
         }
+        for (int i = 0; i < PEAKS.length; i++) caps[i] = snowCap(PEAKS[i], SNOW_DEPTH[i]);
         plantForest();
     }
 
@@ -144,18 +154,42 @@ final class ChristmasScene extends CanvasScene {
     private void mountains() {
         poly(linear(0, 300, 0, 470, 0xFF4B2A8C, 0xFF1D0F4A),
                 0, 420, 90, 350, 150, 385, 300, 318, 420, 420, 520, 372, 650, 312, 770, 400, 860, 352, 960, 396, 960, 480, 0, 480);
-        cap(90, 350, 34);
-        cap(300, 318, 46);
-        cap(650, 312, 48);
-        cap(860, 352, 34);
-        line(VIO, 2, 0, 420, 90, 350, 150, 385, 300, 318, 420, 420, 520, 372, 650, 312, 770, 400, 860, 352, 960, 396);
+        for (float[] cap : caps) poly(0xFFD9D2FF, cap);
+        line(VIO, 2, RIDGE);
         poly(linear(0, 390, 0, 480, 0xFF24135C, 0xFF0E0830),
                 0, 446, 130, 405, 250, 450, 400, 418, 540, 456, 700, 410, 840, 452, 960, 424, 960, 480, 0, 480);
     }
 
-    private void cap(float x, float y, float s) {
-        poly(0xFFD9D2FF, x, y, x + s, y + s * .7f, x + s * .55f, y + s * .55f, x + s * .2f, y + s * .85f,
-                x - s * .2f, y + s * .5f, x - s * .5f, y + s * .75f, x - s, y + s * .68f);
+    /**
+     * Builds the snow of one peak. Both upper edges lie exactly on the mountain's slopes, so the
+     * snow never sticks out or leaves a gap; only its lower border is jagged.
+     */
+    private static float[] snowCap(int peak, float depth) {
+        int drips = 5;
+        float[] cap = new float[(3 + drips) * 2];
+        float px = RIDGE[peak * 2], py = RIDGE[peak * 2 + 1];
+        float[] left = onSlope(peak, peak - 1, depth);
+        float[] right = onSlope(peak, peak + 1, depth * .9f);
+        cap[0] = px;
+        cap[1] = py;
+        cap[2] = right[0];
+        cap[3] = right[1];
+        for (int k = 1; k <= drips; k++) {
+            float f = k / (drips + 1f);
+            cap[(k + 1) * 2] = right[0] + (left[0] - right[0]) * f;
+            cap[(k + 1) * 2 + 1] = right[1] + (left[1] - right[1]) * f + depth * (k % 2 == 1 ? .5f : .12f);
+        }
+        cap[(drips + 2) * 2] = left[0];
+        cap[(drips + 2) * 2 + 1] = left[1];
+        return cap;
+    }
+
+    /** Point on the slope that goes from a peak to a neighbour, about {@code drop} pixels lower. */
+    private static float[] onSlope(int peak, int neighbour, float drop) {
+        float px = RIDGE[peak * 2], py = RIDGE[peak * 2 + 1];
+        float dx = RIDGE[neighbour * 2] - px, dy = RIDGE[neighbour * 2 + 1] - py;
+        float u = Math.min(Math.min(drop / dy, SNOW_REACH / Math.abs(dx)), .9f);
+        return new float[] {px + dx * u, py + dy * u};
     }
 
     private void plantForest() {
