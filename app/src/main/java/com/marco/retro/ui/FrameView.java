@@ -54,6 +54,11 @@ public final class FrameView extends View implements SessionRecorder.Source {
         return getResources().getString(SceneCatalog.get(sceneIndex).nameRes);
     }
 
+    /** @return position in the catalog of the animation on screen. */
+    public int sceneIndex() {
+        return sceneIndex;
+    }
+
     @Override
     public long lastFrameAt() {
         return lastFrameAt;

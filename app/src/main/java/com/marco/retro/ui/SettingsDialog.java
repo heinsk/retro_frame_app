@@ -11,9 +11,10 @@ import com.marco.retro.settings.FrameSettings;
 public final class SettingsDialog {
     private static final int[] SECONDS = {15, 30, 60, 300, 600};
     /** Music options in the order of their labels, followed by one label per tune. */
-    private static final int[] MUSIC = {MusicChoice.OFF, MusicChoice.RANDOM, 0, 1, 2};
+    private static final int[] MUSIC = {
+            MusicChoice.OFF, MusicChoice.BY_ANIMATION, MusicChoice.RANDOM, 0, 1, 2};
     private static final int[] MUSIC_LABELS = {
-            R.string.music_off, R.string.music_random, R.string.tune_sunset, R.string.tune_arcade,
+            R.string.music_off, R.string.music_by_animation, R.string.music_random, R.string.tune_sunset, R.string.tune_arcade,
             R.string.tune_highway};
 
     private final Context context;

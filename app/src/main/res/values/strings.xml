@@ -97,5 +97,6 @@
     <string name="tune_sunset">Synthwave sunset</string>
     <string name="tune_arcade">Happy arcade</string>
     <string name="tune_highway">Night highway</string>
-    <string name="selection_random_music">Random music</string>
+    <string name="selection_music">Music</string>
+    <string name="music_by_animation">Match the animation</string>
 </resources>

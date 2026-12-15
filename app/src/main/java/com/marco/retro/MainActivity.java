@@ -60,7 +60,7 @@ public final class MainActivity extends Activity implements GestureController.Li
         frame.setOnSceneChange(new Runnable() {
             @Override
             public void run() {
-                if (animating && settings.music() == MusicChoice.RANDOM) {
+                if (animating) {
                     playMusic();
                 }
             }
@@ -121,12 +121,12 @@ public final class MainActivity extends Activity implements GestureController.Li
     private void showSelection(boolean autoStart) {
         final String[] names = sceneKeys();
         selection = new SelectionScreen(this, settings.selection(names),
-                settings.music() == MusicChoice.RANDOM, autoStart,
+                settings.music() != MusicChoice.OFF, autoStart,
                 new SelectionScreen.Listener() {
                     @Override
-                    public void onStartAnimations(boolean[] selected, boolean randomMusic) {
+                    public void onStartAnimations(boolean[] selected, boolean withMusic) {
                         settings.setSelection(names, selected);
-                        saveRandomMusic(randomMusic);
+                        saveMusic(withMusic);
                         showAnimations(selected);
                     }
                 });
@@ -143,12 +143,12 @@ public final class MainActivity extends Activity implements GestureController.Li
         Toast.makeText(this, R.string.gesture_help, Toast.LENGTH_LONG).show();
     }
 
-    /** Unchecking keeps a tune chosen in the menu and only turns off the random mode. */
-    private void saveRandomMusic(boolean randomMusic) {
-        if (randomMusic) {
-            settings.setMusic(MusicChoice.RANDOM);
-        } else if (settings.music() == MusicChoice.RANDOM) {
+    /** Checking plays the melody of each animation, unless the menu chose something else. */
+    private void saveMusic(boolean withMusic) {
+        if (!withMusic) {
             settings.setMusic(MusicChoice.OFF);
+        } else if (settings.music() == MusicChoice.OFF) {
+            settings.setMusic(MusicChoice.BY_ANIMATION);
         }
     }
 
@@ -167,7 +167,8 @@ public final class MainActivity extends Activity implements GestureController.Li
     }
 
     private void playMusic() {
-        tune = MusicChoice.tuneFor(settings.music(), tune, random);
+        String animation = getResources().getResourceEntryName(SceneCatalog.get(frame.sceneIndex()).nameRes);
+        tune = MusicChoice.tuneFor(settings.music(), animation.substring("scene_".length()), tune, random);
         music.play(tune);
     }
 

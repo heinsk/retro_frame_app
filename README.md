@@ -58,9 +58,10 @@ degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás
 
 ## Música
 
-Tres melodías originales al estilo de los 80, generadas por la app (sin archivos de audio ni
-permisos). Está apagada al instalar. En la pantalla de inicio se activa la música aleatoria, que
-cambia de melodía con cada animación; en el menú se puede elegir una fija o apagarla.
+Melodías originales al estilo de los 80, generadas por la app (sin archivos de audio ni
+permisos). Está apagada al instalar. La casilla **Música** de la pantalla de inicio activa la
+melodía propia de cada animación. En el menú se puede elegir además música aleatoria, una de
+tres melodías fijas o apagarla. Solo se guarda en memoria la melodía que está sonando.
 
 ## Idiomas
 

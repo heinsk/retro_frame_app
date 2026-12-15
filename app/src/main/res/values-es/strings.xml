@@ -94,5 +94,6 @@
     <string name="tune_sunset">Atardecer synthwave</string>
     <string name="tune_arcade">Arcade alegre</string>
     <string name="tune_highway">Autopista nocturna</string>
-    <string name="selection_random_music">Música aleatoria</string>
+    <string name="selection_music">Música</string>
+    <string name="music_by_animation">Según la animación</string>
 </resources>

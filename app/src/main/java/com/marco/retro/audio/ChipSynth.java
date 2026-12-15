@@ -29,9 +29,8 @@ final class ChipSynth {
     private void bar(Tune tune, int bar) {
         int start = bar * BAR;
         int[] chord = tune.chords[bar];
-        for (int i = 0; i < BAR; i += 2) {
-            // Bass alternating between two octaves.
-            triangle(start + i, chord[0] + (i % 4 == 0 ? 0 : 12), 2, .34f);
+        for (int[] note : tune.bass) {
+            triangle(start + note[0], chord[0] + note[1], 2, .34f);
         }
         for (int i = 0; i < BAR; i += tune.arpeggioSteps) {
             int k = tune.arpeggio[(i / tune.arpeggioSteps) % tune.arpeggio.length];
@@ -42,7 +41,7 @@ final class ChipSynth {
             // A quieter repetition gives an echo.
             square(start + note[0] + 3, note[1], note[2], .039f, .5f, 1.5f);
         }
-        for (int i = 0; i < BAR; i += 2) {
+        for (int i = 0; tune.drums && i < BAR; i += 2) {
             if (i % 8 == 0) {
                 kick(start + i);
             }

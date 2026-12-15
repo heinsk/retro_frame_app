@@ -8,14 +8,13 @@ import java.util.concurrent.Executors;
 
 /**
  * Loops one tune at a time. All the work happens in a background thread, so the
- * animations do not stop while a tune is synthesized. Each tune is synthesized
- * once and kept, which takes about half a megabyte per tune.
+ * animations do not stop while a tune is synthesized. Only the tune that is
+ * playing is kept in memory, about one megabyte at most.
  */
 public final class MusicPlayer {
     private static final float VOLUME = .6f;
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private final short[][] loops = new short[Tune.ALL.length][];
     private AudioTrack track;
     private int playing = MusicChoice.OFF;
 
@@ -50,10 +49,7 @@ public final class MusicPlayer {
         if (tune == MusicChoice.OFF) {
             return;
         }
-        if (loops[tune] == null) {
-            loops[tune] = ChipSynth.render(Tune.ALL[tune]);
-        }
-        short[] loop = loops[tune];
+        short[] loop = ChipSynth.render(MusicChoice.tune(tune));
         try {
             track = new AudioTrack(AudioManager.STREAM_MUSIC, ChipSynth.SAMPLE_RATE,
                     AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, loop.length * 2,
