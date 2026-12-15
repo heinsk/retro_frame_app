@@ -8,6 +8,8 @@
     <string name="menu_interval">Change every…</string>
     <string name="menu_show_clock">Show clock</string>
     <string name="menu_hide_clock">Hide clock</string>
+    <string name="menu_pin">Keep this animation</string>
+    <string name="menu_unpin">Resume automatic change</string>
 
     <string name="menu_choose_scenes">Choose animations…</string>
     <string name="selection_title">Choose the animations you want to see</string>

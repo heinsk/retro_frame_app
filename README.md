@@ -44,8 +44,9 @@ pantalla en 10 segundos, comienzan solas.
 
 - **Toque o deslizar a la derecha:** siguiente animación.
 - **Deslizar a la izquierda:** animación anterior.
-- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj
-  o elegir las animaciones.
+- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj,
+  elegir las animaciones o fijar la animación actual para que deje de cambiar sola (los gestos
+  siguen funcionando; al volver a la selección de animaciones se libera).
 
 ## Criterios de diseño
 

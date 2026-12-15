@@ -5,6 +5,8 @@
     <string name="menu_interval">Cambiar cada…</string>
     <string name="menu_show_clock">Mostrar reloj</string>
     <string name="menu_hide_clock">Ocultar reloj</string>
+    <string name="menu_pin">Fijar animación actual</string>
+    <string name="menu_unpin">Reanudar cambio automático</string>
 
     <string name="menu_choose_scenes">Elegir animaciones…</string>
     <string name="selection_title">Elige las animaciones que quieres ver</string>
