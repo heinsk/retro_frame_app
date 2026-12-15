@@ -1,10 +1,19 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 import java.util.Locale;
 
 /** Holographic assistant display; it neither listens nor answers. */
 final class AssistantScene extends CanvasScene {
+    private final String hello = string(R.string.assistant_hello);
+    private final String waiting = string(R.string.assistant_waiting);
+    private final String signal = string(R.string.assistant_signal);
+    private final String[] names = {
+            string(R.string.assistant_core),
+            string(R.string.assistant_memory),
+            string(R.string.assistant_network),
+            string(R.string.assistant_sensors)};
     @Override
     void render(float t) {
         box(0, 0, 640, 400, linear(0, 0, 0, 400, 0xFF0D0524, 0xFF3A0F5E, 0xFF12001F));
@@ -26,18 +35,17 @@ final class AssistantScene extends CanvasScene {
             seg(cx + cos(a) * 36, cy + sin(a) * 36, cx + cos(a) * (36 + h), cy + sin(a) * (36 + h), wave[(i / 8) % 3], 2.5f);
         }
         disc(cx, cy, 26 + talk * sin(t * 7) * 4, linear(0, cy - 30, 0, cy + 30, YEL, PINK));
-        String msg = talk > .5f ? "HOLA, TODOS LOS SISTEMAS EN LINEA" : "EN ESPERA...";
+        String msg = talk > .5f ? hello : waiting;
         String m = msg.substring(0, Math.min(msg.length(), (int) Math.floor((t % 4) * 22)));
         center(m, 322, 374, PINK, 16, Typeface.MONOSPACE);
         center(m, 320, 372, CYAN, 16, Typeface.MONOSPACE);
-        String[] names = {"NUCLEO", "MEMORIA", "RED", "SENSORES"};
         int[] cols = ints(PINK, YEL, CYAN, VIO);
         for (int i = 0; i < 4; i++) {
             float y = 40 + i * 44, v = .4f + .5f * Math.abs(sin(t * .5f + i * 1.7f));
             text(names[i], 20, y, cols[i], 14);
             for (int k = 0; k < 11; k++) box(20 + k * 10, y + 7, 8, 9, k < v * 11 ? cols[i] : 0xFF2A1045);
         }
-        text("SEÑAL", 500, 40, YEL, 14);
+        text(signal, 500, 40, YEL, 14);
         float[] w = new float[62];
         for (int i = 0; i <= 30; i++) {
             int x = i * 4;

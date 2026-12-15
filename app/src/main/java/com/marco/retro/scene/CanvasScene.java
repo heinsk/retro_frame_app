@@ -8,6 +8,18 @@ import com.marco.retro.render.Painter;
  * maps the design size of each scene onto the common virtual surface.
  */
 abstract class CanvasScene extends Painter implements Scene {
+    /** Source of the texts; empty until the app provides the real one. */
+    static Strings strings = new Strings() {
+        @Override
+        public String get(int id) {
+            return "";
+        }
+    };
+
+    static String string(int id) {
+        return strings.get(id);
+    }
+
     /** Factor for scenes designed on a 640x400 surface. */
     static final float SMALL_DESIGN = 1.5f;
 

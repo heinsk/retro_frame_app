@@ -1,11 +1,13 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 import java.util.ArrayList;
 import java.util.List;
 
 /** Circuit board with current pulses travelling between chips. */
 final class CircuitScene extends CanvasScene {
+    private final String[] names = {"CPU 8-BIT", "RAM", "ROM", "I/O", string(R.string.circuit_sound)};
     CircuitScene() {
         super(1f);
     }
@@ -87,7 +89,6 @@ final class CircuitScene extends CanvasScene {
                 if (j == 0) { disc(q[0], q[1], 13, withAlpha(.25f, c)); disc(q[0], q[1], 2, WHITE); }
             }
         }
-        String[] names = {"CPU 8-BIT", "RAM", "ROM", "I/O", "SONIDO"};
         for (int m = 0; m < 5; m++) {
             float x = CHIPS[m][0], y = CHIPS[m][1], w = CHIPS[m][2], h = CHIPS[m][3];
             for (float i = x + 10; i < x + w - 6; i += 15) {

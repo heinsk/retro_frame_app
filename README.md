@@ -1,4 +1,4 @@
-# Marco Retro
+# Retro Frame
 
 Aplicación para dar una segunda vida a tabletas Android antiguas (Android 6.0 o superior):
 muestra animaciones retro a pantalla completa, con reloj, como un marco decorativo.
@@ -8,22 +8,26 @@ No pide permisos ni usa internet.
 
 | # | Animación | Descripción |
 |---|-----------|-------------|
-| 1 | Matrix | Lluvia de caracteres verdes. |
-| 2 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
-| 3 | Estrellas | Viaje a través de estrellas de colores. |
-| 4 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo. |
-| 5 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
-| 6 | Túnel | Cuadros de neón que giran y forman un túnel. |
-| 7 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
-| 8 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
-| 9 | Vuelo espacial | Cazas en formación y nave nodriza sobre un planeta. |
-| 10 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
-| 11 | Casete | Cinta girando con medidores y notas musicales. |
-| 12 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
-| 13 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
-| 14 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
-| 15 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
-| 16 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
+| 1 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
+| 2 | Matrix | Lluvia de caracteres verdes. |
+| 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
+| 4 | Estrellas | Viaje a través de estrellas de colores. |
+| 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo; con música dibuja la onda que suena. |
+| 6 | Ecualizador | Analizador al estilo de un reproductor de los 90; con música sigue su ritmo. No usa el micrófono. |
+| 7 | Túnel | Cuadros de neón que giran y forman un túnel. |
+| 8 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
+| 9 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
+| 10 | Vuelo espacial | Naves rumbo a un planeta con anillo y luna, sobre una rejilla de neón; pulsa con la música. |
+| 11 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
+| 12 | Casete | Cinta girando con medidores y notas musicales. |
+| 13 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
+| 14 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
+| 15 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
+| 16 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
+| 17 | Figuras flotantes | Sólidos de neón en 3D sobre un fondo ochentero; con música crecen y giran con el ritmo. |
+| 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
+| 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
+| 20 | Verano synth | Sol con palmera, título cromado y montañas de rejilla; pulsa con la música. |
 
 ## Inicio
 
@@ -31,7 +35,7 @@ Una animación de unos 3 segundos muestra el nombre y la versión; un toque la s
 
 ## Selección de animaciones
 
-Al abrir la app eliges qué animaciones se muestran; la elección se guarda. Si no tocas la
+Al abrir la app eliges qué animaciones se muestran; la elección se guarda en cuanto marcas o desmarcas una animación. Si no tocas la
 pantalla en 10 segundos, comienzan solas.
 
 ## Controles
@@ -43,7 +47,8 @@ pantalla en 10 segundos, comienzan solas.
 
 ## Criterios de diseño
 
-La app está pensada para tabletas antiguas, así que toda animación nueva o modificada debe cumplir:
+La app está pensada para tabletas antiguas, así que toda animación o sonido nuevo o modificado debe dar prioridad
+al uso de memoria y de recursos, y cumplir:
 
 1. **Ser ligera:** funcionar con fluidez en equipos con Android 6 o superior.
 2. **Cuidar la memoria:** no crear mapas de bits, degradados ni búferes grandes en cada cuadro;
@@ -52,7 +57,20 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
    aceleración gráfica hacía crecer la memoria nativa en la tableta con Android 6 (ver `FrameView`).
 
 Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
-degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
+degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás. En el sonido
+se revisan la memoria que ocupa y el tiempo que tarda en prepararse.
+
+## Música
+
+Melodías originales al estilo de los 80, generadas por la app (sin archivos de audio ni
+permisos). Está apagada al instalar. La casilla **Música** de la pantalla de inicio activa la
+melodía propia de cada animación, en su mayoría de estilo tecno de los 80. En el menú se puede elegir además música aleatoria, una de
+tres melodías fijas o apagarla. Solo se guarda en memoria la melodía que está sonando.
+
+## Idiomas
+
+Los textos siguen el idioma del equipo: español o, para cualquier otro, inglés. Los textos en
+inglés están en `res/values/strings.xml` y los de español en `res/values-es/strings.xml`.
 
 ## Compilación
 
@@ -83,6 +101,8 @@ app/src/main/java/com/marco/retro/
 ├── diagnostics/        Informe del último cierre inesperado
 ├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
 ├── render/             Primitivas de dibujo sobre Canvas
+├── stats/              Lectura de los recursos del equipo
+├── audio/              Melodías, síntesis y reproducción
 ├── scene/              Una clase por animación y su catálogo
 ├── settings/           Preferencias guardadas
 └── ui/                 Vista, selección, gestos, menú y reloj

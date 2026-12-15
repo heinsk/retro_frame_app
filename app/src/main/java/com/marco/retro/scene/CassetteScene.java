@@ -1,9 +1,15 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 
 /** Spinning cassette tape with VU meters. */
 final class CassetteScene extends CanvasScene {
+    private final String sideA = string(R.string.cassette_side);
+    private final String tape = string(R.string.cassette_tape);
+    private final String mixtape = string(R.string.cassette_mixtape);
+    private final String leftChannel = string(R.string.cassette_left);
+    private final String rightChannel = string(R.string.cassette_right);
     private void screw(float x, float y) {
         disc(x, y, 7, radial(x - 2, y - 2, 1, 9, 0xFFEEEEFF, 0xFF777777, 0xFF222222));
         seg(x - 4, y - 2, x + 4, y + 2, 0xFF222222, 1.5f);
@@ -39,10 +45,10 @@ final class CassetteScene extends CanvasScene {
         roundRect(122, 80, 396, 246, 13, stroke(base(withAlpha(.12f, WHITE)), 1));
         roundRect(142, 92, 356, 172, 9, fill(linear(0, 92, 0, 264, 0xFFFFF8E6, 0xFFE8DCC0)));
         roundRect(142, 92, 356, 26, 9, base(0xFF23232E));
-        text("LADO A", 156, 110, YEL, 14);
-        text("C-60  CROMO", 396, 110, CYAN, 13);
+        text(sideA, 156, 110, YEL, 14);
+        text(tape, 396, 110, CYAN, 13);
         for (int i = 0; i < 3; i++) seg(158, 134 + i * 11, 482, 134 + i * 11, rgb(.25f, 60, 60, 90), 1);
-        center("Mezcla ochentera", 320, 142, 0xFF2B1D6E, 21, Typeface.create("cursive", Typeface.BOLD_ITALIC));
+        center(mixtape, 320, 142, 0xFF2B1D6E, 21, Typeface.create("cursive", Typeface.BOLD_ITALIC));
         int[] stripes = ints(PINK, 0xFFFF7A3C, YEL, CYAN);
         for (int i = 0; i < 4; i++) box(142, 218 + i * 11, 356, 11, stripes[i]);
         roundRect(186, 163, 268, 80, 40, base(0xFF111118));
@@ -90,7 +96,7 @@ final class CassetteScene extends CanvasScene {
             arc(x + 50, 66, 34, YEL, 2, PI * 1.2f, PI * 1.6f);
             arc(x + 50, 66, 34, PINK, 3, PI * 1.6f, PI * 1.8f);
             seg(x + 50, 66, x + 50 + cos(a) * 36, 66 + sin(a) * 36, WHITE, 2);
-            text(n == 0 ? "IZQ" : "DER", x + 6, 32, CYAN, 10);
+            text(n == 0 ? leftChannel : rightChannel, x + 6, 32, CYAN, 10);
         }
         text("PLAY ▶", 286, 40, (int) (t * 2) % 2 > 0 ? 0xFF39FF14 : 0xFF1A6B10, 18);
     }

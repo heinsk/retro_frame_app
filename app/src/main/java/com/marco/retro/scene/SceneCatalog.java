@@ -1,6 +1,8 @@
 package com.marco.retro.scene;
 
 import com.marco.retro.R;
+import com.marco.retro.stats.ResourceSnapshot;
+import com.marco.retro.stats.ResourceSource;
 
 /**
  * Ordered list of the available animations. To add one, create a
@@ -19,7 +21,36 @@ public final class SceneCatalog {
         public abstract Scene create();
     }
 
+    /** Replaced by the real monitor when the app starts. */
+    private static ResourceSource resources = new ResourceSource() {
+        private final ResourceSnapshot empty = new ResourceSnapshot();
+
+        @Override
+        public ResourceSnapshot latest() {
+            return empty;
+        }
+    };
+
+    /** Replaced by the music player when the app starts. */
+    private static SoundSource sound = new SoundSource() {
+        @Override
+        public float read(float[] wave) {
+            return -1;
+        }
+
+        @Override
+        public boolean readBands(float[] bands) {
+            return false;
+        }
+    };
+
     private static final Entry[] ENTRIES = {
+            new Entry(R.string.scene_resources) {
+                @Override
+                public Scene create() {
+                    return new ResourceMonitorScene(resources);
+                }
+            },
             new Entry(R.string.scene_matrix) {
                 @Override
                 public Scene create() {
@@ -41,13 +72,13 @@ public final class SceneCatalog {
             new Entry(R.string.scene_oscilloscope) {
                 @Override
                 public Scene create() {
-                    return new OscilloscopeScene();
+                    return new OscilloscopeScene(sound);
                 }
             },
             new Entry(R.string.scene_equalizer) {
                 @Override
                 public Scene create() {
-                    return new EqualizerScene();
+                    return new EqualizerScene(sound);
                 }
             },
             new Entry(R.string.scene_tunnel) {
@@ -71,7 +102,7 @@ public final class SceneCatalog {
             new Entry(R.string.scene_space_flight) {
                 @Override
                 public Scene create() {
-                    return new SpaceFlightScene();
+                    return new SpaceFlightScene(sound);
                 }
             },
             new Entry(R.string.scene_cockpit) {
@@ -113,12 +144,45 @@ public final class SceneCatalog {
             new Entry(R.string.scene_shapes) {
                 @Override
                 public Scene create() {
-                    return new ShapesScene();
+                    return new ShapesScene(sound);
+                }
+            },
+            new Entry(R.string.scene_brawler) {
+                @Override
+                public Scene create() {
+                    return new BrawlerScene();
+                }
+            },
+            new Entry(R.string.scene_christmas) {
+                @Override
+                public Scene create() {
+                    return new ChristmasScene();
+                }
+            },
+            new Entry(R.string.scene_summer) {
+                @Override
+                public Scene create() {
+                    return new SummerScene(sound);
                 }
             }
     };
 
     private SceneCatalog() {
+    }
+
+    /** Sets where the scenes take their texts from; call before creating scenes. */
+    public static void useStrings(Strings strings) {
+        CanvasScene.strings = strings;
+    }
+
+    /** Sets where the resource monitor gets its data; call before creating scenes. */
+    public static void useResources(ResourceSource source) {
+        resources = source;
+    }
+
+    /** Sets what the scenes that draw the music listen to; call before creating scenes. */
+    public static void useSound(SoundSource source) {
+        sound = source;
     }
 
     /** @return the opening animation, which is not part of the rotation. */

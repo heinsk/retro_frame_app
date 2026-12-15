@@ -1,11 +1,17 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 import android.graphics.Typeface;
 import java.util.Arrays;
 import java.util.Comparator;
 
 /** Spaceship cockpit with asteroids and hyperspace jumps. */
 final class CockpitScene extends CanvasScene {
+    private final String shields = string(R.string.cockpit_shields);
+    private final String speed = string(R.string.cockpit_speed);
+    private final String energy = string(R.string.cockpit_energy);
+    private final String jump = string(R.string.cockpit_jump);
+    private final String cruise = string(R.string.cockpit_cruise);
     CockpitScene() {
         super(1f);
     }
@@ -135,7 +141,7 @@ final class CockpitScene extends CanvasScene {
                     482 + m[i][1] * 36 + (m[i][2] * cos(a) - m[i][0] * sin(a)) * 10);
         int[][] edges = {{0, 1}, {0, 2}, {1, 2}, {0, 3}, {1, 3}, {2, 3}};
         for (int[] e : edges) seg(q[e[0]][0], q[e[0]][1], q[e[1]][0], q[e[1]][1], 0xFF5CFFB0, 2.5f);
-        text("ESCUDOS 98%", 438, 540, 0xFF5CFFB0, 13);
+        text(shields, 438, 540, 0xFF5CFFB0, 13);
         for (int k = 0; k < 2; k++) {
             float x = k == 0 ? 225 : 735, y = 500;
             disc(x, y, 60, radial(x, y - 15, 5, 75, 0xFF141A28, 0xFF030408));
@@ -150,7 +156,7 @@ final class CockpitScene extends CanvasScene {
             seg(x, y, x + cos(an) * 46, y + sin(an) * 46, 0xFFFF6B35, 4);
             disc(x, y, 6, 0xFFCFD6E6);
             text(String.valueOf((int) (v * 999)), x - 14, y + 30, WHITE, 16);
-            String label = k == 0 ? "VEL" : "ENERGIA";
+            String label = k == 0 ? speed : energy;
             text(label, x - label.length() * 4, y + 48, 0xFF8C95AB, 12);
         }
         int[] lamp = ints(0xFFFF3B3B, YEL, 0xFF39FF14);
@@ -202,7 +208,7 @@ final class CockpitScene extends CanvasScene {
                 seg(480 + s * 140, y, 480 + s * 132, y, c, 1);
             }
         }
-        center(warp > .05f ? "SALTO HIPERESPACIAL" : "CRUCERO", 480, 320, c, 16, Typeface.MONOSPACE);
+        center(warp > .05f ? jump : cruise, 480, 320, c, 16, Typeface.MONOSPACE);
         float[] k = ast[ast.length - 1];
         if (warp < .1f) {
             float x = cx + k[0] / k[2] * 230, y = cy + k[1] / k[2] * 160, s = 14 / k[2] + 8;

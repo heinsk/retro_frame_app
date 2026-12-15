@@ -1,7 +1,9 @@
 package com.marco.retro.scene;
 
+import com.marco.retro.R;
 /** A space arcade game that plays itself. All sprites are original designs. */
 final class ArcadeScene extends CanvasScene {
+    private final String scoreLabel = string(R.string.score);
     private static final int COLUMNS = 8;
     private static final int ROWS = 3;
     private static final int FOES = COLUMNS * ROWS;
@@ -29,7 +31,7 @@ final class ArcadeScene extends CanvasScene {
     private int target = -1;
     private int left;
     private int score;
-    private String scoreText = "PUNTOS 00000";
+    private String scoreText = scoreLabel + " 00000";
 
     ArcadeScene() {
         for (float[] star : stars) {
@@ -133,7 +135,7 @@ final class ArcadeScene extends CanvasScene {
                 alive[i] = false;
                 left--;
                 score = (score + 10 * (ROWS - i / COLUMNS)) % 100000;
-                scoreText = "PUNTOS " + String.valueOf(100000 + score).substring(1);
+                scoreText = scoreLabel + " " + String.valueOf(100000 + score).substring(1);
                 burstX = foeX(i, t);
                 burstY = foeY(i, t);
                 burstColor = ROW_COLORS[i / COLUMNS];

@@ -22,7 +22,10 @@ import com.marco.retro.scene.SceneCatalog;
 public final class SelectionScreen {
     /** Receives the choice made by the user, or the saved one when time runs out. */
     public interface Listener {
-        void onStartAnimations(boolean[] selected);
+        /** Called on every change, so the choice survives even if the app closes before starting. */
+        void onSelectionChanged(boolean[] selected, boolean withMusic);
+
+        void onStartAnimations(boolean[] selected, boolean withMusic);
     }
 
     private static final int COUNTDOWN_SECONDS = 10;
@@ -37,6 +40,7 @@ public final class SelectionScreen {
     private final LinearLayout root;
     private final TextView status;
     private final Button start;
+    private final CheckBox musicBox;
     private int secondsLeft;
     private boolean autoStart;
 
@@ -53,7 +57,8 @@ public final class SelectionScreen {
         }
     };
 
-    public SelectionScreen(Context context, boolean[] selected, boolean autoStart, Listener listener) {
+    public SelectionScreen(Context context, boolean[] selected, boolean music, boolean autoStart,
+            Listener listener) {
         this.context = context;
         this.listener = listener;
         this.autoStart = autoStart;
@@ -94,12 +99,29 @@ public final class SelectionScreen {
         actions.setGravity(Gravity.CENTER_VERTICAL);
         actions.addView(button(R.string.selection_all, true));
         actions.addView(button(R.string.selection_none, false));
+        musicBox = new CheckBox(context);
+        musicBox.setText(R.string.selection_music);
+        musicBox.setTextColor(CYAN);
+        musicBox.setTextSize(16);
+        musicBox.setMinHeight(dp(52));
+        musicBox.setPadding(musicBox.getPaddingLeft(), 0, dp(12), 0);
+        musicBox.setChecked(music);
+        LinearLayout.LayoutParams musicPlace = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        musicPlace.leftMargin = dp(16);
+        actions.addView(musicBox, musicPlace);
         status = new TextView(context);
         status.setTextColor(YELLOW);
         status.setGravity(Gravity.END);
         status.setSingleLine();
         actions.addView(status, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         root.addView(actions);
+        musicBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton button, boolean checked) {
+                save();
+            }
+        });
         refresh();
     }
 
@@ -151,11 +173,19 @@ public final class SelectionScreen {
 
     private void finish() {
         pause();
+        listener.onStartAnimations(selected(), musicBox.isChecked());
+    }
+
+    private boolean[] selected() {
         boolean[] selected = new boolean[boxes.length];
         for (int i = 0; i < boxes.length; i++) {
             selected[i] = boxes[i].isChecked();
         }
-        listener.onStartAnimations(selected);
+        return selected;
+    }
+
+    private void save() {
+        listener.onSelectionChanged(selected(), musicBox.isChecked());
     }
 
     private View grid(boolean[] selected) {
@@ -179,6 +209,7 @@ public final class SelectionScreen {
                 @Override
                 public void onCheckedChanged(CompoundButton button, boolean checked) {
                     refresh();
+                    save();
                 }
             });
             boxes[i] = box;
