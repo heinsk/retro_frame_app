@@ -46,7 +46,8 @@ pantalla en 10 segundos, comienzan solas.
 
 ## Criterios de diseño
 
-La app está pensada para tabletas antiguas, así que toda animación nueva o modificada debe cumplir:
+La app está pensada para tabletas antiguas, así que toda animación o sonido nuevo o modificado debe dar prioridad
+al uso de memoria y de recursos, y cumplir:
 
 1. **Ser ligera:** funcionar con fluidez en equipos con Android 6 o superior.
 2. **Cuidar la memoria:** no crear mapas de bits, degradados ni búferes grandes en cada cuadro;
@@ -55,7 +56,8 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
    aceleración gráfica hacía crecer la memoria nativa en la tableta con Android 6 (ver `FrameView`).
 
 Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
-degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
+degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás. En el sonido
+se revisan la memoria que ocupa y el tiempo que tarda en prepararse.
 
 ## Música
 
