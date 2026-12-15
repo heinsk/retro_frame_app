@@ -158,6 +158,12 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new ChristmasScene();
                 }
+            },
+            new Entry(R.string.scene_summer) {
+                @Override
+                public Scene create() {
+                    return new SummerScene(sound);
+                }
             }
     };
 

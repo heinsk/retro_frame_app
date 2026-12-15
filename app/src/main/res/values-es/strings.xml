@@ -102,4 +102,6 @@
     <string name="player_silent">SIN SONIDO  ***  ACTIVA LA MÚSICA</string>
     <string name="player_playing">SUENA</string>
     <string name="player_stopped">ALTO</string>
+    <string name="scene_summer">Verano synth</string>
+    <string name="summer_word">Verano</string>
 </resources>

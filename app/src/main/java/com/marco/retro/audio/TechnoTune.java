@@ -49,6 +49,7 @@ final class TechnoTune implements Score {
             new TechnoTune("arcade", 128, 48, false, d(0, 3, 4, 4), 0, 3, 2, false, 53),
             new TechnoTune("maze", 116, 38, true, d(0, 3, 5, 4), 2, 3, 0, true, 59),
             new TechnoTune("shapes", 118, 50, false, d(0, 2, 5, 3), 1, 1, 1, false, 61),
+            new TechnoTune("summer", 112, 43, false, d(0, 5, 3, 4), 1, 1, 2, false, 71),
             new TechnoTune("brawler", 126, 40, true, d(0, 5, 6, 0), 0, 0, 4, false, 67),
     };
 }

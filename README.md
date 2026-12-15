@@ -27,6 +27,7 @@ No pide permisos ni usa internet.
 | 17 | Figuras flotantes | Sólidos de neón en 3D sobre un fondo ochentero; con música crecen y giran con el ritmo. |
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 | 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
+| 20 | Verano synth | Sol con palmera, título cromado y montañas de rejilla; pulsa con la música. |
 
 ## Inicio
 
