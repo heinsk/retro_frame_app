@@ -102,7 +102,7 @@ public final class SceneCatalog {
             new Entry(R.string.scene_space_flight) {
                 @Override
                 public Scene create() {
-                    return new SpaceFlightScene();
+                    return new SpaceFlightScene(sound);
                 }
             },
             new Entry(R.string.scene_cockpit) {

@@ -17,7 +17,7 @@ No pide permisos ni usa internet.
 | 7 | Túnel | Cuadros de neón que giran y forman un túnel. |
 | 8 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
 | 9 | Circuito eléctrico | Placa con chips y pulsos de corriente. |
-| 10 | Vuelo espacial | Cazas en formación y nave nodriza sobre un planeta. |
+| 10 | Vuelo espacial | Naves rumbo a un planeta con anillo y luna, sobre una rejilla de neón; pulsa con la música. |
 | 11 | Cabina | Cabina espacial con asteroides y saltos hiperespaciales. |
 | 12 | Casete | Cinta girando con medidores y notas musicales. |
 | 13 | Asistente holográfico | Interfaz animada; no escucha ni responde. |
