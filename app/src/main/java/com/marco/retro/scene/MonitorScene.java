@@ -52,6 +52,13 @@ abstract class MonitorScene extends CanvasScene {
         g.drawText(text, x, y, paint);
     }
 
+    /** Like {@link #label(String, float, float, int, float)}, with light bleeding sideways as on a tube. */
+    final void glowLabel(String text, float x, float y, int color, float size) {
+        label(text, x - 2, y, withAlpha(.3f, color), size);
+        label(text, x + 2, y, withAlpha(.3f, color), size);
+        label(text, x, y, color, size);
+    }
+
     /** Draws the first characters of a line of text, which lets a scene type it letter by letter. */
     final void label(char[] text, int count, float x, float y, int color, float size) {
         paint.setTypeface(mono);
