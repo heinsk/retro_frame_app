@@ -107,4 +107,6 @@
     <string name="player_stopped">STOP</string>
     <string name="scene_summer">Synth summer</string>
     <string name="summer_word">Summer</string>
+    <string name="scene_terminal">Retro terminal</string>
+    <string name="scene_charts">Retro charts</string>
 </resources>

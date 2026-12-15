@@ -28,6 +28,8 @@ No pide permisos ni usa internet.
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 | 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
 | 20 | Verano synth | Sol con palmera, título cromado y montañas de rejilla; pulsa con la música. |
+| 21 | Terminal retro | Computadora de los 80 que escribe, compila y ejecuta un Quick Sort en Turbo Pascal y en C++. |
+| 22 | Gráficas retro | Programa de gráficos con barras, línea y pastel en los colores de las tarjetas de video antiguas; late con la música. |
 
 ## Inicio
 
@@ -103,7 +105,7 @@ app/src/main/java/com/marco/retro/
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── stats/              Lectura de los recursos del equipo
 ├── audio/              Melodías, síntesis y reproducción
-├── scene/              Una clase por animación y su catálogo
+├── scene/              Una clase por animación y su catálogo; MonitorScene es la base de las que van dentro de un monitor
 ├── settings/           Preferencias guardadas
 └── ui/                 Vista, selección, gestos, menú y reloj
 ```
