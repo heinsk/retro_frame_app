@@ -4,10 +4,13 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.pm.PackageManager;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
+import com.marco.retro.audio.MusicChoice;
+import com.marco.retro.audio.MusicPlayer;
 import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.player.Playlist;
 import com.marco.retro.scene.SceneCatalog;
@@ -19,6 +22,7 @@ import com.marco.retro.ui.GestureController;
 import com.marco.retro.ui.IntroView;
 import com.marco.retro.ui.SelectionScreen;
 import com.marco.retro.ui.SettingsDialog;
+import java.util.Random;
 
 /** Single activity of the app: it switches between intro, selection screen and animations. */
 public final class MainActivity extends Activity implements GestureController.Listener {
@@ -26,6 +30,11 @@ public final class MainActivity extends Activity implements GestureController.Li
     private FrameSettings settings;
     private SessionRecorder recorder;
     private SystemMonitor monitor;
+    private final MusicPlayer music = new MusicPlayer();
+    private final Random random = new Random();
+    private int tune = MusicChoice.OFF;
+    /** True while the animations are on screen and moving. */
+    private boolean animating;
     /** Selection screen while it is visible; null while animations play. */
     private SelectionScreen selection;
     private boolean reportOpen;
@@ -48,6 +57,16 @@ public final class MainActivity extends Activity implements GestureController.Li
         SceneCatalog.useResources(monitor);
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));
+        frame.setOnSceneChange(new Runnable() {
+            @Override
+            public void run() {
+                if (animating && settings.music() == MusicChoice.RANDOM) {
+                    playMusic();
+                }
+            }
+        });
+        // The volume buttons control the music even while it is silent.
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         applySettings();
         recorder = new SessionRecorder(this, frame);
         showIntro(recorder.takeReport());
@@ -101,11 +120,13 @@ public final class MainActivity extends Activity implements GestureController.Li
 
     private void showSelection(boolean autoStart) {
         final String[] names = sceneKeys();
-        selection = new SelectionScreen(this, settings.selection(names), autoStart,
+        selection = new SelectionScreen(this, settings.selection(names),
+                settings.music() == MusicChoice.RANDOM, autoStart,
                 new SelectionScreen.Listener() {
                     @Override
-                    public void onStartAnimations(boolean[] selected) {
+                    public void onStartAnimations(boolean[] selected, boolean randomMusic) {
                         settings.setSelection(names, selected);
+                        saveRandomMusic(randomMusic);
                         showAnimations(selected);
                     }
                 });
@@ -117,10 +138,37 @@ public final class MainActivity extends Activity implements GestureController.Li
         frame.setPlaylist(Playlist.of(selected));
         setContentView(frame);
         if (resumed) {
-            frame.resume();
-            recorder.start();
+            startAnimations();
         }
         Toast.makeText(this, R.string.gesture_help, Toast.LENGTH_LONG).show();
+    }
+
+    /** Unchecking keeps a tune chosen in the menu and only turns off the random mode. */
+    private void saveRandomMusic(boolean randomMusic) {
+        if (randomMusic) {
+            settings.setMusic(MusicChoice.RANDOM);
+        } else if (settings.music() == MusicChoice.RANDOM) {
+            settings.setMusic(MusicChoice.OFF);
+        }
+    }
+
+    private void startAnimations() {
+        animating = true;
+        frame.resume();
+        recorder.start();
+        playMusic();
+    }
+
+    private void stopAnimations() {
+        animating = false;
+        music.stop();
+        recorder.stop();
+        frame.pause();
+    }
+
+    private void playMusic() {
+        tune = MusicChoice.tuneFor(settings.music(), tune, random);
+        music.play(tune);
     }
 
     /** Stable identifiers of the animations, used to save the selection. */
@@ -153,9 +201,14 @@ public final class MainActivity extends Activity implements GestureController.Li
         }, new Runnable() {
             @Override
             public void run() {
-                recorder.stop();
-                frame.pause();
+                stopAnimations();
                 showSelection(false);
+                hideSystemBars();
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                playMusic();
                 hideSystemBars();
             }
         }).show();
@@ -186,6 +239,7 @@ public final class MainActivity extends Activity implements GestureController.Li
     @Override
     protected void onDestroy() {
         monitor.close();
+        music.close();
         recorder.close();
         super.onDestroy();
     }
@@ -198,8 +252,7 @@ public final class MainActivity extends Activity implements GestureController.Li
             return;
         }
         if (selection == null) {
-            frame.resume();
-            recorder.start();
+            startAnimations();
         } else if (!reportOpen) {
             selection.resume();
         }
@@ -210,8 +263,7 @@ public final class MainActivity extends Activity implements GestureController.Li
         resumed = false;
         if (!introPlaying) {
             if (selection == null) {
-                recorder.stop();
-                frame.pause();
+                stopAnimations();
             } else {
                 selection.pause();
             }

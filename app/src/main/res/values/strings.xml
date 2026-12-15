@@ -91,4 +91,11 @@
     <string name="report_silent">The app closed without warning.</string>
     <string name="report_state">Animation: %1$s\nTime open: %2$d s\nChanges: %3$d\nJava memory: %4$d of %5$d MB\nNative memory: %6$d MB\nTotal memory (PSS): %7$d MB\n\nNative per animation (MB):%8$s</string>
     <string name="report_frozen">FROZEN %1$d s\n</string>
+    <string name="menu_music">Music…</string>
+    <string name="music_off">Off</string>
+    <string name="music_random">Random</string>
+    <string name="tune_sunset">Synthwave sunset</string>
+    <string name="tune_arcade">Happy arcade</string>
+    <string name="tune_highway">Night highway</string>
+    <string name="selection_random_music">Random music</string>
 </resources>

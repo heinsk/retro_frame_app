@@ -2,6 +2,7 @@ package com.marco.retro.settings;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.marco.retro.audio.MusicChoice;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,6 +12,7 @@ public final class FrameSettings {
     private static final String KEY_SECONDS = "seconds";
     private static final String KEY_CLOCK = "clock";
     private static final String KEY_HIDDEN = "hidden";
+    private static final String KEY_MUSIC = "music";
     private static final int DEFAULT_SECONDS = 30;
 
     private final SharedPreferences preferences;
@@ -33,6 +35,15 @@ public final class FrameSettings {
 
     public void setShowClock(boolean show) {
         preferences.edit().putBoolean(KEY_CLOCK, show).apply();
+    }
+
+    /** @return the {@link MusicChoice}; silent until the user asks for music. */
+    public int music() {
+        return preferences.getInt(KEY_MUSIC, MusicChoice.OFF);
+    }
+
+    public void setMusic(int choice) {
+        preferences.edit().putInt(KEY_MUSIC, choice).apply();
     }
 
     /**

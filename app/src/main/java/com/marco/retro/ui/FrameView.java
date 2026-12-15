@@ -23,6 +23,7 @@ public final class FrameView extends View implements SessionRecorder.Source {
     private final Overlay overlay = new Overlay();
     private final SceneSurface surface = new SceneSurface();
     private Scene scene;
+    private Runnable onSceneChange;
     private int sceneIndex = -1;
     private long nameUntil;
     private boolean running;
@@ -34,6 +35,11 @@ public final class FrameView extends View implements SessionRecorder.Source {
         super(context);
         boolean[] none = new boolean[SceneCatalog.size()];
         setPlaylist(Playlist.of(none));
+    }
+
+    /** The action runs every time another animation appears. */
+    public void setOnSceneChange(Runnable action) {
+        onSceneChange = action;
     }
 
     /** Replaces the animations to play and starts from the first one. */
@@ -108,6 +114,9 @@ public final class FrameView extends View implements SessionRecorder.Source {
         sceneChanges++;
         scene = SceneCatalog.get(sceneIndex).create();
         nameUntil = SystemClock.uptimeMillis() + NAME_MILLIS;
+        if (onSceneChange != null) {
+            onSceneChange.run();
+        }
     }
 
     @Override

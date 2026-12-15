@@ -56,6 +56,12 @@ La app está pensada para tabletas antiguas, así que toda animación nueva o mo
 Antes de entregar una animación nueva o modificada se revisan su memoria (asignaciones,
 degradados y mapas de bits por cuadro) y su tiempo de dibujo frente a las demás.
 
+## Música
+
+Tres melodías originales al estilo de los 80, generadas por la app (sin archivos de audio ni
+permisos). Está apagada al instalar. En la pantalla de inicio se activa la música aleatoria, que
+cambia de melodía con cada animación; en el menú se puede elegir una fija o apagarla.
+
 ## Idiomas
 
 Los textos siguen el idioma del equipo: español o, para cualquier otro, inglés. Los textos en
@@ -91,6 +97,7 @@ app/src/main/java/com/marco/retro/
 ├── player/             Orden y tiempo de las animaciones (Java puro, con pruebas)
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── stats/              Lectura de los recursos del equipo
+├── audio/              Melodías, síntesis y reproducción
 ├── scene/              Una clase por animación y su catálogo
 ├── settings/           Preferencias guardadas
 └── ui/                 Vista, selección, gestos, menú y reloj

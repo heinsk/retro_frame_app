@@ -88,4 +88,11 @@
     <string name="report_silent">La app se cerró sin avisar.</string>
     <string name="report_state">Animación: %1$s\nTiempo abierta: %2$d s\nCambios: %3$d\nMemoria Java: %4$d de %5$d MB\nMemoria nativa: %6$d MB\nMemoria total (PSS): %7$d MB\n\nNativa por animación (MB):%8$s</string>
     <string name="report_frozen">CONGELADA %1$d s\n</string>
+    <string name="menu_music">Música…</string>
+    <string name="music_off">Apagada</string>
+    <string name="music_random">Aleatoria</string>
+    <string name="tune_sunset">Atardecer synthwave</string>
+    <string name="tune_arcade">Arcade alegre</string>
+    <string name="tune_highway">Autopista nocturna</string>
+    <string name="selection_random_music">Música aleatoria</string>
 </resources>
