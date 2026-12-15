@@ -144,7 +144,7 @@ public final class SceneCatalog {
             new Entry(R.string.scene_shapes) {
                 @Override
                 public Scene create() {
-                    return new ShapesScene();
+                    return new ShapesScene(sound);
                 }
             },
             new Entry(R.string.scene_brawler) {

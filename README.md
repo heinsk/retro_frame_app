@@ -24,7 +24,7 @@ No pide permisos ni usa internet.
 | 14 | Gráficas matemáticas | Superficie 3D, atractor de Lorenz y curvas de rosa. |
 | 15 | Arcade espacial | Juego de naves que se juega solo, con diseños originales. |
 | 16 | Laberinto neón | Recorrido en primera persona con curvas de osciloscopio en las paredes. |
-| 17 | Figuras flotantes | Triángulos, círculos, cuadros y zigzags de neón que suben despacio. |
+| 17 | Figuras flotantes | Sólidos de neón en 3D sobre un fondo ochentero; con música crecen y giran con el ritmo. |
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 | 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
 
