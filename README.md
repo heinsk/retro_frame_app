@@ -12,7 +12,7 @@ No pide permisos ni usa internet.
 | 2 | Matrix | Lluvia de caracteres verdes. |
 | 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
 | 4 | Estrellas | Viaje a través de estrellas de colores. |
-| 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo. |
+| 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo; con música dibuja la onda que suena. |
 | 6 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
 | 7 | Túnel | Cuadros de neón que giran y forman un túnel. |
 | 8 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
@@ -63,7 +63,7 @@ se revisan la memoria que ocupa y el tiempo que tarda en prepararse.
 
 Melodías originales al estilo de los 80, generadas por la app (sin archivos de audio ni
 permisos). Está apagada al instalar. La casilla **Música** de la pantalla de inicio activa la
-melodía propia de cada animación. En el menú se puede elegir además música aleatoria, una de
+melodía propia de cada animación, en su mayoría de estilo tecno de los 80. En el menú se puede elegir además música aleatoria, una de
 tres melodías fijas o apagarla. Solo se guarda en memoria la melodía que está sonando.
 
 ## Idiomas

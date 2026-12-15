@@ -41,7 +41,7 @@ final class ChipSynth {
             // A quieter repetition gives an echo.
             square(start + note[0] + 3, note[1], note[2], .039f, .5f, 1.5f);
         }
-        for (int i = 0; tune.drums && i < BAR; i += 2) {
+        for (int i = 0; i < BAR; i += 2) {
             if (i % 8 == 0) {
                 kick(start + i);
             }

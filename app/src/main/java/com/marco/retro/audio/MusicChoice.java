@@ -15,7 +15,7 @@ public final class MusicChoice {
     private MusicChoice() {
     }
 
-    static Tune tune(int number) {
+    static Score tune(int number) {
         return number < Tune.ALL.length ? Tune.ALL[number] : SceneTunes.ALL[number - Tune.ALL.length];
     }
 

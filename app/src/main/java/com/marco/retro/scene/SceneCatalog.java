@@ -31,6 +31,14 @@ public final class SceneCatalog {
         }
     };
 
+    /** Replaced by the music player when the app starts. */
+    private static SoundSource sound = new SoundSource() {
+        @Override
+        public float read(float[] wave) {
+            return -1;
+        }
+    };
+
     private static final Entry[] ENTRIES = {
             new Entry(R.string.scene_resources) {
                 @Override
@@ -59,7 +67,7 @@ public final class SceneCatalog {
             new Entry(R.string.scene_oscilloscope) {
                 @Override
                 public Scene create() {
-                    return new OscilloscopeScene();
+                    return new OscilloscopeScene(sound);
                 }
             },
             new Entry(R.string.scene_equalizer) {
@@ -159,6 +167,11 @@ public final class SceneCatalog {
     /** Sets where the resource monitor gets its data; call before creating scenes. */
     public static void useResources(ResourceSource source) {
         resources = source;
+    }
+
+    /** Sets what the scenes that draw the music listen to; call before creating scenes. */
+    public static void useSound(SoundSource source) {
+        sound = source;
     }
 
     /** @return the opening animation, which is not part of the rotation. */

@@ -14,6 +14,7 @@ import com.marco.retro.audio.MusicPlayer;
 import com.marco.retro.diagnostics.SessionRecorder;
 import com.marco.retro.player.Playlist;
 import com.marco.retro.scene.SceneCatalog;
+import com.marco.retro.scene.SoundSource;
 import com.marco.retro.scene.Strings;
 import com.marco.retro.settings.FrameSettings;
 import com.marco.retro.stats.SystemMonitor;
@@ -55,6 +56,12 @@ public final class MainActivity extends Activity implements GestureController.Li
         });
         monitor = new SystemMonitor(this);
         SceneCatalog.useResources(monitor);
+        SceneCatalog.useSound(new SoundSource() {
+            @Override
+            public float read(float[] wave) {
+                return music.read(wave);
+            }
+        });
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));
         frame.setOnSceneChange(new Runnable() {

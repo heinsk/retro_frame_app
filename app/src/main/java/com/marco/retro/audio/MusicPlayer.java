@@ -9,13 +9,18 @@ import java.util.concurrent.Executors;
 /**
  * Loops one tune at a time. All the work happens in a background thread, so the
  * animations do not stop while a tune is synthesized. Only the tune that is
- * playing is kept in memory, about one megabyte at most.
+ * playing is kept in memory, about one megabyte at most, plus its small
+ * {@link ScopeTrace} for the scenes that draw the sound.
  */
 public final class MusicPlayer {
     private static final float VOLUME = .6f;
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    /** Guards the track and its trace, which the drawing thread also reads. */
+    private final Object lock = new Object();
     private AudioTrack track;
+    private ScopeTrace trace;
+    private int length;
     private int playing = MusicChoice.OFF;
 
     /** Plays the tune at this position, or silence with {@link MusicChoice#OFF}. */
@@ -29,6 +34,19 @@ public final class MusicPlayer {
                 change(tune);
             }
         });
+    }
+
+    /**
+     * @param wave receives the waveform being played, {@link ScopeTrace#POINTS} values
+     * @return the loudness between 0 and 1, or a negative number when it is silent
+     */
+    public float read(float[] wave) {
+        synchronized (lock) {
+            if (trace == null) {
+                return -1;
+            }
+            return trace.read(track.getPlaybackHeadPosition() % length, wave);
+        }
     }
 
     public void stop() {
@@ -49,26 +67,39 @@ public final class MusicPlayer {
         if (tune == MusicChoice.OFF) {
             return;
         }
-        short[] loop = ChipSynth.render(MusicChoice.tune(tune));
+        short[] loop = MusicChoice.tune(tune).render();
+        ScopeTrace picture = new ScopeTrace(loop);
+        AudioTrack next = null;
         try {
-            track = new AudioTrack(AudioManager.STREAM_MUSIC, ChipSynth.SAMPLE_RATE,
+            next = new AudioTrack(AudioManager.STREAM_MUSIC, ChipSynth.SAMPLE_RATE,
                     AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, loop.length * 2,
                     AudioTrack.MODE_STATIC);
-            track.write(loop, 0, loop.length);
-            track.setLoopPoints(0, loop.length, -1);
-            track.setVolume(VOLUME);
-            track.play();
-            playing = tune;
+            next.write(loop, 0, loop.length);
+            next.setLoopPoints(0, loop.length, -1);
+            next.setVolume(VOLUME);
+            next.play();
         } catch (IllegalArgumentException | IllegalStateException unavailable) {
             // Without sound the frame must keep working.
-            release();
+            if (next != null) {
+                next.release();
+            }
+            return;
         }
+        synchronized (lock) {
+            track = next;
+            trace = picture;
+            length = loop.length;
+        }
+        playing = tune;
     }
 
     private void release() {
-        if (track != null) {
-            track.release();
-            track = null;
+        synchronized (lock) {
+            trace = null;
+            if (track != null) {
+                track.release();
+                track = null;
+            }
         }
         playing = MusicChoice.OFF;
     }
