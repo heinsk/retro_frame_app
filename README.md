@@ -13,7 +13,7 @@ No pide permisos ni usa internet.
 | 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
 | 4 | Estrellas | Viaje a través de estrellas de colores. |
 | 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo; con música dibuja la onda que suena. |
-| 6 | Ecualizador | Barras de colores; es decorativo y no usa el micrófono. |
+| 6 | Ecualizador | Analizador al estilo de un reproductor de los 90; con música sigue su ritmo. No usa el micrófono. |
 | 7 | Túnel | Cuadros de neón que giran y forman un túnel. |
 | 8 | Ciudad moderna | Ciudad nocturna con tren elevado y un auto deportivo original. |
 | 9 | Circuito eléctrico | Placa con chips y pulsos de corriente. |

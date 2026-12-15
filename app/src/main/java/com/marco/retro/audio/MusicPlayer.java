@@ -10,7 +10,7 @@ import java.util.concurrent.Executors;
  * Loops one tune at a time. All the work happens in a background thread, so the
  * animations do not stop while a tune is synthesized. Only the tune that is
  * playing is kept in memory, about one megabyte at most, plus its small
- * {@link ScopeTrace} for the scenes that draw the sound.
+ * {@link SoundTrace} for the scenes that draw the sound.
  */
 public final class MusicPlayer {
     private static final float VOLUME = .6f;
@@ -19,7 +19,7 @@ public final class MusicPlayer {
     /** Guards the track and its trace, which the drawing thread also reads. */
     private final Object lock = new Object();
     private AudioTrack track;
-    private ScopeTrace trace;
+    private SoundTrace trace;
     private int length;
     private int playing = MusicChoice.OFF;
 
@@ -37,7 +37,7 @@ public final class MusicPlayer {
     }
 
     /**
-     * @param wave receives the waveform being played, {@link ScopeTrace#POINTS} values
+     * @param wave receives the waveform being played, {@link SoundTrace#POINTS} values
      * @return the loudness between 0 and 1, or a negative number when it is silent
      */
     public float read(float[] wave) {
@@ -46,6 +46,20 @@ public final class MusicPlayer {
                 return -1;
             }
             return trace.read(track.getPlaybackHeadPosition() % length, wave);
+        }
+    }
+
+    /**
+     * @param bands receives the spectrum being played, {@link SoundTrace#BANDS} values
+     * @return false when it is silent
+     */
+    public boolean readBands(float[] bands) {
+        synchronized (lock) {
+            if (trace == null) {
+                return false;
+            }
+            trace.readBands(track.getPlaybackHeadPosition() % length, bands);
+            return true;
         }
     }
 
@@ -68,7 +82,7 @@ public final class MusicPlayer {
             return;
         }
         short[] loop = MusicChoice.tune(tune).render();
-        ScopeTrace picture = new ScopeTrace(loop);
+        SoundTrace picture = new SoundTrace(loop);
         AudioTrack next = null;
         try {
             next = new AudioTrack(AudioManager.STREAM_MUSIC, ChipSynth.SAMPLE_RATE,

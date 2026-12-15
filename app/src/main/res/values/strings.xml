@@ -101,4 +101,8 @@
     <string name="music_by_animation">Match the animation</string>
     <string name="scene_christmas">Retro Christmas</string>
     <string name="christmas_greeting">MERRY CHRISTMAS</string>
+    <string name="player_title">RETRO FRAME PLAYER</string>
+    <string name="player_silent">NO SOUND  ***  TURN ON THE MUSIC</string>
+    <string name="player_playing">PLAY</string>
+    <string name="player_stopped">STOP</string>
 </resources>

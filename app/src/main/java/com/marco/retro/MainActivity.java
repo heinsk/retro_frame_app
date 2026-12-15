@@ -61,6 +61,11 @@ public final class MainActivity extends Activity implements GestureController.Li
             public float read(float[] wave) {
                 return music.read(wave);
             }
+
+            @Override
+            public boolean readBands(float[] bands) {
+                return music.readBands(bands);
+            }
         });
         frame = new FrameView(this);
         frame.setOnTouchListener(new GestureController(this, this));

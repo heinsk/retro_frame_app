@@ -37,6 +37,11 @@ public final class SceneCatalog {
         public float read(float[] wave) {
             return -1;
         }
+
+        @Override
+        public boolean readBands(float[] bands) {
+            return false;
+        }
     };
 
     private static final Entry[] ENTRIES = {
@@ -73,7 +78,7 @@ public final class SceneCatalog {
             new Entry(R.string.scene_equalizer) {
                 @Override
                 public Scene create() {
-                    return new EqualizerScene();
+                    return new EqualizerScene(sound);
                 }
             },
             new Entry(R.string.scene_tunnel) {

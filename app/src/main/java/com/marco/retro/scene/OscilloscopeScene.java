@@ -1,13 +1,13 @@
 package com.marco.retro.scene;
 
-import com.marco.retro.audio.ScopeTrace;
+import com.marco.retro.audio.SoundTrace;
 
 /**
  * Phosphor oscilloscope. It draws a Lissajous curve in silence; with music it
  * draws the wave that is playing and the curve pulses with it.
  */
 final class OscilloscopeScene extends CanvasScene {
-    private static final int POINTS = ScopeTrace.POINTS, TRAILS = 4;
+    private static final int POINTS = SoundTrace.POINTS, TRAILS = 4;
     private final SoundSource sound;
     private final float[] v = new float[602];
     private final float[] wave = new float[POINTS];

@@ -98,4 +98,8 @@
     <string name="music_by_animation">Según la animación</string>
     <string name="scene_christmas">Navidad retro</string>
     <string name="christmas_greeting">FELIZ NAVIDAD</string>
+    <string name="player_title">REPRODUCTOR RETRO FRAME</string>
+    <string name="player_silent">SIN SONIDO  ***  ACTIVA LA MÚSICA</string>
+    <string name="player_playing">SUENA</string>
+    <string name="player_stopped">ALTO</string>
 </resources>
