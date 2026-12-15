@@ -6,9 +6,9 @@ package com.marco.retro.scene;
  * row of LEDs on the monitor follows the beat.
  */
 final class TerminalScene extends MonitorScene {
-    private static final int ROWS = 19, GREEN = 0xFF4DFF6A, SCREEN = 0xFF07120A, BORDER = 0xFF12401F;
+    private static final int ROWS = 19, GREEN = 0xFF3DFF62, HALO = 0xFF00FF3C, SCREEN = 0xFF040E07, BORDER = 0xFF12401F;
     private static final int[] STRIPES = {0xFFFF3B3B, 0xFF3BFF6E, 0xFF3B7BFF, 0xFFFFF03B, 0xFFFF3BE8, 0xFF3BFFF0};
-    private static final float LEFT = 104, TOP = 118, LINE = 21, TYPING = 60, PRINTING = .09f, HOLD = 4;
+    private static final float PANEL_X = 78, PANEL_W = 804, LEFT = 90, TOP = 118, LINE = 21, TYPING = 60, PRINTING = .09f, HOLD = 4;
     private static final float FLASH = 1.1f;
     /**
      * Lines of the session. A leading "~" marks a line typed by the user, "^" starts a
@@ -67,7 +67,9 @@ final class TerminalScene extends MonitorScene {
 
     @Override
     void screen(float t) {
-        box(100, 90, 760, 420, SCREEN);
+        box(PANEL_X, 90, PANEL_W, 420, SCREEN);
+        // The lit phosphor makes the whole glass glow a little, strongest in the middle.
+        box(PANEL_X, 90, PANEL_W, 420, radial(480, 300, 40, 490, 0x4000FF3C, 0x1400FF3C, 0x0000FF3C));
         session(t % cycle);
     }
 
@@ -94,6 +96,8 @@ final class TerminalScene extends MonitorScene {
         while (shown < lines.length && starts[shown] <= local) {
             shown++;
         }
+        // The brightness of the beam wavers a little all the time.
+        float flicker = .94f + .06f * sin(local * 43);
         int first = Math.max(0, shown - ROWS);
         for (int i = first; i < shown; i++) {
             if (page[i]) {
@@ -108,16 +112,18 @@ final class TerminalScene extends MonitorScene {
                 count = Math.min(count, (int) ((local - starts[i]) * (typed[i] ? TYPING : 45)));
             }
             if (count > 0) {
-                // A faint copy slightly off to the side gives the phosphor glow.
-                label(lines[i], count, LEFT + 1.8f, y + 1, withAlpha(.3f, GREEN), 21);
-                label(lines[i], count, LEFT, y, GREEN, 21);
+                // Green light bleeds sideways around each letter, like a real tube; then the letter itself.
+                label(lines[i], count, LEFT - 2.4f, y, withAlpha(.34f * flicker, HALO), 21);
+                label(lines[i], count, LEFT + 2.4f, y, withAlpha(.34f * flicker, HALO), 21);
+                label(lines[i], count, LEFT, y, withAlpha(flicker, GREEN), 21);
             }
             if (last && (count < lines[i].length || (int) (local * 2.2f) % 2 == 0)) {
+                box(LEFT + count * 12.6f - 2, y - 19, 16, 24, withAlpha(.25f, HALO));
                 box(LEFT + count * 12.6f + 1, y - 17, 12, 20, GREEN);
             }
         }
         if (local > cycle - 1.1f) {
-            box(100, 90, 760, 420, withAlpha(Math.min(1, (local - cycle + 1.1f) / 1f), SCREEN));
+            box(PANEL_X, 90, PANEL_W, 420, withAlpha(Math.min(1, (local - cycle + 1.1f) / 1f), SCREEN));
         }
     }
 }
