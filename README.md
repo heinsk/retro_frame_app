@@ -30,6 +30,7 @@ No pide permisos ni usa internet.
 | 20 | Verano synth | Sol con palmera, título cromado y montañas de rejilla; pulsa con la música. |
 | 21 | Terminal retro | Computadora de los 80 que escribe, compila y ejecuta un Quick Sort en Turbo Pascal y en C++. |
 | 22 | Gráficas retro | Programa de gráficos con barras, línea y pastel en los colores de las tarjetas de video antiguas; late con la música. |
+| 23 | Auto neón | Una figura holográfica con traje electrónico se escanea sobre una rejilla neón, se convierte en una esfera de luz y esta traza por ambos lados un auto deportivo, que luego se aleja. |
 
 ## Inicio
 

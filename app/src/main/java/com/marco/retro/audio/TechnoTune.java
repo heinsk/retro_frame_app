@@ -53,5 +53,6 @@ final class TechnoTune implements Score {
             new TechnoTune("terminal", 116, 45, true, d(0, 5, 3, 4), 3, 0, 1, true, 73),
             new TechnoTune("charts", 120, 47, false, d(0, 4, 5, 3), 1, 2, 0, false, 79),
             new TechnoTune("brawler", 126, 40, true, d(0, 5, 6, 0), 0, 0, 4, false, 67),
+            new TechnoTune("neon_car", 118, 43, true, d(0, 3, 5, 4), 2, 2, 1, false, 83),
     };
 }
