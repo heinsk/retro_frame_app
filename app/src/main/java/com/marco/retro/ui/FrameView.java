@@ -89,6 +89,15 @@ public final class FrameView extends View implements SessionRecorder.Source {
         player.setInterval(intervalMillis, SystemClock.uptimeMillis());
     }
 
+    /** Keeps the current animation on screen until it is released. */
+    public void setPinned(boolean pinned) {
+        player.setPinned(pinned, SystemClock.uptimeMillis());
+    }
+
+    public boolean isPinned() {
+        return player.isPinned();
+    }
+
     public void setShowClock(boolean show) {
         showClock = show;
         invalidate();

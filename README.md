@@ -9,7 +9,7 @@ No pide permisos ni usa internet.
 | # | Animación | Descripción |
 |---|-----------|-------------|
 | 1 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
-| 2 | Matrix | Lluvia de caracteres verdes. |
+| 2 | Lluvia digital | Lluvia de caracteres verdes. |
 | 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
 | 4 | Estrellas | Viaje a través de estrellas de colores. |
 | 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo; con música dibuja la onda que suena. |
@@ -28,6 +28,9 @@ No pide permisos ni usa internet.
 | 18 | Retro guardian | Juego de pelea de avance lateral en pixel art, con diseños originales. |
 | 19 | Navidad retro | Noche nevada con árbol, aurora y trineo; muestra el año en curso. |
 | 20 | Verano synth | Sol con palmera, título cromado y montañas de rejilla; pulsa con la música. |
+| 21 | Terminal retro | Computadora de los 80 que escribe, compila y ejecuta un Quick Sort en Turbo Pascal y en C++. |
+| 22 | Gráficas retro | Programa de gráficos con barras, línea y pastel en los colores de las tarjetas de video antiguas; late con la música. |
+| 23 | Auto neón | Una figura holográfica con traje electrónico se escanea sobre una rejilla neón, se convierte en una esfera de luz y esta traza por ambos lados un auto deportivo, que luego se aleja. |
 
 ## Inicio
 
@@ -42,8 +45,9 @@ pantalla en 10 segundos, comienzan solas.
 
 - **Toque o deslizar a la derecha:** siguiente animación.
 - **Deslizar a la izquierda:** animación anterior.
-- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj
-  o elegir las animaciones.
+- **Mantener presionado:** cambiar el intervalo (15 segundos a 10 minutos), ocultar el reloj,
+  elegir las animaciones o fijar la animación actual para que deje de cambiar sola (los gestos
+  siguen funcionando; al volver a la selección de animaciones se libera).
 
 ## Criterios de diseño
 
@@ -103,7 +107,7 @@ app/src/main/java/com/marco/retro/
 ├── render/             Primitivas de dibujo sobre Canvas
 ├── stats/              Lectura de los recursos del equipo
 ├── audio/              Melodías, síntesis y reproducción
-├── scene/              Una clase por animación y su catálogo
+├── scene/              Una clase por animación y su catálogo; MonitorScene es la base de las que van dentro de un monitor
 ├── settings/           Preferencias guardadas
 └── ui/                 Vista, selección, gestos, menú y reloj
 ```

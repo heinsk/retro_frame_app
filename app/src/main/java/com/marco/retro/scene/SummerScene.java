@@ -12,6 +12,10 @@ import com.marco.retro.audio.SoundTrace;
 final class SummerScene extends CanvasScene {
     private static final int ROWS = 14, COLUMNS = 29, PERIOD = 16, HORIZON = 342;
     private static final int STARS = 60, FRONDS = 7, LEAF = 9;
+    /** Seconds of the shine: crossing the title, crossing the script word, then a pause. */
+    private static final float SHINE_TITLE = 1.3f, SHINE_SCRIPT = 1f, SHINE_CYCLE = 3.6f;
+    /** Tilt of the light band, in degrees. */
+    private static final float SHINE_SLANT = 20;
 
     private final SoundSource sound;
     private final String word = "RETRO";
@@ -167,12 +171,48 @@ final class SummerScene extends CanvasScene {
         write(season, 530, 405);
         paint.setTextAlign(Paint.Align.LEFT);
         paint.setStyle(Paint.Style.FILL);
-        float glint = (t * 260) % 1500;
-        if (glint < 560) {
-            float x = 210 + glint, a = 1 - Math.abs(glint - 280) / 280;
-            seg(x - 22 * a, 222, x + 22 * a, 222, withAlpha(a, WHITE), 2.5f);
-            seg(x, 222 - 22 * a, x, 222 + 22 * a, withAlpha(a, WHITE), 2.5f);
+        shine(t);
+    }
+
+    /**
+     * A slanted band of light that crosses the big title and then the script word. It is made
+     * by redrawing the letters in white inside a rotated clip, so it only lights the letters
+     * and needs no gradients.
+     */
+    private void shine(float t) {
+        float cycle = t % SHINE_CYCLE;
+        if (cycle < SHINE_TITLE) {
+            sweep(word, 480, 340, chrome, 176, 150 + 660 * ease(cycle / SHINE_TITLE));
+        } else if (cycle < SHINE_TITLE + SHINE_SCRIPT) {
+            sweep(season, 530, 405, script, 112, 340 + 400 * ease((cycle - SHINE_TITLE) / SHINE_SCRIPT));
         }
+    }
+
+    /** Smooth start and end, so the light speeds up in the middle. */
+    private static float ease(float x) {
+        return x * x * (3 - 2 * x);
+    }
+
+    private void sweep(String text, float x, float y, Typeface face, float size, float center) {
+        // Wide soft halo, then a brighter core and a white heart.
+        band(text, x, y, face, size, center, 150, withAlpha(.4f, 0xFF7FE9FF));
+        band(text, x, y, face, size, center, 80, withAlpha(.75f, 0xFFE6FBFF));
+        band(text, x, y, face, size, center, 30, WHITE);
+    }
+
+    private void band(String text, float x, float y, Typeface face, float size, float center, float width, int color) {
+        g.save();
+        g.translate(center, y - 90);
+        g.rotate(SHINE_SLANT);
+        g.clipRect(-width / 2, -400, width / 2, 400);
+        g.rotate(-SHINE_SLANT);
+        g.translate(-center, -(y - 90));
+        base(color);
+        paint.setTypeface(face);
+        paint.setTextSize(size);
+        write(text, x, y);
+        paint.setTextAlign(Paint.Align.LEFT);
+        g.restore();
     }
 
     /** Draws a text centered at x. */

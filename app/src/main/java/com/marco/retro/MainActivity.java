@@ -235,6 +235,12 @@ public final class MainActivity extends Activity implements GestureController.Li
                 playMusic();
                 hideSystemBars();
             }
+        }, frame.isPinned(), new Runnable() {
+            @Override
+            public void run() {
+                frame.setPinned(!frame.isPinned());
+                hideSystemBars();
+            }
         }).show();
     }
 

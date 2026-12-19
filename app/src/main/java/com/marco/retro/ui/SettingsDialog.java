@@ -7,7 +7,7 @@ import com.marco.retro.R;
 import com.marco.retro.audio.MusicChoice;
 import com.marco.retro.settings.FrameSettings;
 
-/** Menu to change the rotation interval, the clock, the animations and the music. */
+/** Menu to change the rotation interval, the clock, the animations, the music and to pin the animation. */
 public final class SettingsDialog {
     private static final int[] SECONDS = {15, 30, 60, 300, 600};
     /** Music options in the order of their labels, followed by one label per tune. */
@@ -22,14 +22,18 @@ public final class SettingsDialog {
     private final Runnable onChange;
     private final Runnable onChooseScenes;
     private final Runnable onMusicChange;
+    private final boolean pinned;
+    private final Runnable onTogglePin;
 
     public SettingsDialog(Context context, FrameSettings settings, Runnable onChange,
-            Runnable onChooseScenes, Runnable onMusicChange) {
+            Runnable onChooseScenes, Runnable onMusicChange, boolean pinned, Runnable onTogglePin) {
         this.context = context;
         this.settings = settings;
         this.onChange = onChange;
         this.onChooseScenes = onChooseScenes;
         this.onMusicChange = onMusicChange;
+        this.pinned = pinned;
+        this.onTogglePin = onTogglePin;
     }
 
     public void show() {
@@ -37,7 +41,8 @@ public final class SettingsDialog {
                 context.getString(R.string.menu_interval),
                 context.getString(settings.showClock() ? R.string.menu_hide_clock : R.string.menu_show_clock),
                 context.getString(R.string.menu_choose_scenes),
-                context.getString(R.string.menu_music)
+                context.getString(R.string.menu_music),
+                context.getString(pinned ? R.string.menu_unpin : R.string.menu_pin)
         };
         new AlertDialog.Builder(context)
                 .setTitle(R.string.app_name)
@@ -50,6 +55,8 @@ public final class SettingsDialog {
                             onChooseScenes.run();
                         } else if (which == 3) {
                             showMusic();
+                        } else if (which == 4) {
+                            onTogglePin.run();
                         } else {
                             settings.setShowClock(!settings.showClock());
                             onChange.run();

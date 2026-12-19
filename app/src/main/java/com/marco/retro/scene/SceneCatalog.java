@@ -164,6 +164,24 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new SummerScene(sound);
                 }
+            },
+            new Entry(R.string.scene_terminal) {
+                @Override
+                public Scene create() {
+                    return new TerminalScene(sound);
+                }
+            },
+            new Entry(R.string.scene_charts) {
+                @Override
+                public Scene create() {
+                    return new ChartsScene(sound);
+                }
+            },
+            new Entry(R.string.scene_neon_car) {
+                @Override
+                public Scene create() {
+                    return new NeonCarScene();
+                }
             }
     };
 

@@ -12,7 +12,9 @@ public final class FrameSettings {
     private static final String KEY_SECONDS = "seconds";
     private static final String KEY_CLOCK = "clock";
     private static final String KEY_HIDDEN = "hidden";
-    private static final String KEY_MUSIC = "music";
+    private static final String KEY_MUSIC = "music_choice";
+    /** Used by the first versions with music, which only knew a random tune. */
+    private static final String LEGACY_MUSIC = "music";
     private static final int DEFAULT_SECONDS = 30;
 
     private final SharedPreferences preferences;
@@ -39,6 +41,12 @@ public final class FrameSettings {
 
     /** @return the {@link MusicChoice}; silent until the user asks for music. */
     public int music() {
+        if (!preferences.contains(KEY_MUSIC)) {
+            // The first versions saved "random" when the music box was checked. The music now
+            // follows each animation, so that old choice becomes the new default.
+            int legacy = preferences.getInt(LEGACY_MUSIC, MusicChoice.OFF);
+            return legacy == MusicChoice.RANDOM ? MusicChoice.BY_ANIMATION : legacy;
+        }
         return preferences.getInt(KEY_MUSIC, MusicChoice.OFF);
     }
 

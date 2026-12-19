@@ -5,6 +5,8 @@
     <string name="menu_interval">Cambiar cada…</string>
     <string name="menu_show_clock">Mostrar reloj</string>
     <string name="menu_hide_clock">Ocultar reloj</string>
+    <string name="menu_pin">Fijar animación actual</string>
+    <string name="menu_unpin">Reanudar cambio automático</string>
 
     <string name="menu_choose_scenes">Elegir animaciones…</string>
     <string name="selection_title">Elige las animaciones que quieres ver</string>
@@ -26,7 +28,7 @@
         <item>10 minutos</item>
     </string-array>
 
-    <string name="scene_matrix">Matrix</string>
+    <string name="scene_matrix">Lluvia digital</string>
     <string name="scene_sunset">Atardecer</string>
     <string name="scene_starfield">Estrellas</string>
     <string name="scene_oscilloscope">Osciloscopio</string>
@@ -104,4 +106,7 @@
     <string name="player_stopped">ALTO</string>
     <string name="scene_summer">Verano synth</string>
     <string name="summer_word">Verano</string>
+    <string name="scene_terminal">Terminal retro</string>
+    <string name="scene_charts">Gráficas retro</string>
+    <string name="scene_neon_car">Auto neón</string>
 </resources>

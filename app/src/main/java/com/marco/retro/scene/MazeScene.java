@@ -14,8 +14,11 @@ final class MazeScene extends CanvasScene {
     private static final int[] DX = {1, 0, -1, 0};
     private static final int[] DY = {0, 1, 0, -1};
     private static final int[] PREFERENCE = {1, 0, 3, 2};
-    private static final int STRIPS = 160;
+    /** Rays per frame: narrow strips (2 design pixels) keep the walls from looking blocky. */
+    private static final int STRIPS = 320;
     private static final float STRIP = 640f / STRIPS;
+    /** Distance to the view plane, in strips; 138 for 160 strips keeps the field of view. */
+    private static final float FOCAL = 138f * STRIPS / 160;
     private static final float STEP_SECONDS = .75f;
     private static final float TURN_SECONDS = .55f;
     private static final int PHOSPHOR = 0xFF39FF88;
@@ -29,7 +32,7 @@ final class MazeScene extends CanvasScene {
 
     MazeScene() {
         for (int i = 0; i < STRIPS; i++) {
-            rayAngle[i] = (float) Math.atan((i - (STRIPS - 1) / 2f) / 138);
+            rayAngle[i] = (float) Math.atan((i - (STRIPS - 1) / 2f) / FOCAL);
         }
     }
 

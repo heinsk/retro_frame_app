@@ -9,6 +9,7 @@ public final class ScenePlayer {
     private long intervalMillis;
     private long startedAt;
     private int index;
+    private boolean pinned;
 
     public ScenePlayer(int count, long intervalMillis, long now) {
         if (count <= 0) {
@@ -33,11 +34,21 @@ public final class ScenePlayer {
 
     /** Advances if the current scene has been visible long enough. @return true if it changed. */
     public boolean tick(long now) {
-        if (now - startedAt < intervalMillis) {
+        if (pinned || now - startedAt < intervalMillis) {
             return false;
         }
         next(now);
         return true;
+    }
+
+    /** While pinned the scene never advances by itself; manual changes still work. */
+    public void setPinned(boolean pinned, long now) {
+        this.pinned = pinned;
+        restart(now);
+    }
+
+    public boolean isPinned() {
+        return pinned;
     }
 
     /** Restarts the countdown, for example when the app returns to the foreground. */
