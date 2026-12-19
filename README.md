@@ -9,7 +9,7 @@ No pide permisos ni usa internet.
 | # | Animación | Descripción |
 |---|-----------|-------------|
 | 1 | Monitor holográfico | Uso real de RAM, almacenamiento, procesador y batería del equipo. |
-| 2 | Matrix | Lluvia de caracteres verdes. |
+| 2 | Lluvia digital | Lluvia de caracteres verdes. |
 | 3 | Atardecer | Sol ochentero sobre una rejilla de neón en movimiento. |
 | 4 | Estrellas | Viaje a través de estrellas de colores. |
 | 5 | Osciloscopio | Curva de Lissajous en una pantalla de fósforo; con música dibuja la onda que suena. |

@@ -31,7 +31,7 @@
         <item>10 minutes</item>
     </string-array>
 
-    <string name="scene_matrix">Matrix</string>
+    <string name="scene_matrix">Digital rain</string>
     <string name="scene_sunset">Sunset</string>
     <string name="scene_starfield">Starfield</string>
     <string name="scene_oscilloscope">Oscilloscope</string>

@@ -28,7 +28,7 @@
         <item>10 minutos</item>
     </string-array>
 
-    <string name="scene_matrix">Matrix</string>
+    <string name="scene_matrix">Lluvia digital</string>
     <string name="scene_sunset">Atardecer</string>
     <string name="scene_starfield">Estrellas</string>
     <string name="scene_oscilloscope">Osciloscopio</string>
