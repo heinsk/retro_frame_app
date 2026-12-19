@@ -193,6 +193,9 @@ final class NeonCarScene extends CanvasScene {
     /** When each part starts to be drawn and how long it takes; the sphere hops between parts. */
     private final float[] partStart = new float[PARTS.length], partTime = new float[PARTS.length];
     private final float detailStart, launchStart, cycle;
+    /** Longest jump of the clock followed by the story, so a pause does not skip it. */
+    private static final float MAX_STEP = .25f;
+    private float lastClock = -1, story;
     private float headX, headY;
     /** Sideways offset of the far side; it sways with time, like a camera moving around the car. */
     private float farDx;
@@ -273,7 +276,11 @@ final class NeonCarScene extends CanvasScene {
 
     @Override
     void render(float t) {
-        float local = t % cycle;
+        // The host passes a wall clock, so the story is timed from the first frame to always start at the figure.
+        float step = lastClock < 0 ? 0 : t - lastClock;
+        lastClock = t;
+        story = (story + Math.max(0, Math.min(step, MAX_STEP))) % cycle;
+        float local = story;
         float fade = Math.min(ease(local / 1.2f), ease((cycle - local) / 1.2f));
         backdrop();
         float launch = clamp((local - launchStart) / LAUNCH_TIME);
