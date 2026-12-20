@@ -184,7 +184,7 @@ final class ArcadeNightScene extends CanvasScene {
     private void cabinet(int side, int index, float z0) {
         float a = fog(z0);
         float lit = Math.max(.3f, a);
-        int tint = GLOW[Math.floorMod(index * 3 + (side + 1), 4)];
+        int tint = GLOW[mod(index * 3 + (side + 1), 4)];
         float flicker = .88f + .12f * sin(time * 9 + index * 2.3f + side);
         // Light spilled on the carpet.
         floorQuad(withAlpha(.16f * lit * flicker, tint), side * AISLE, side * (AISLE - 38), z0 + 4, z0 + CABINET_W - 4);
@@ -196,7 +196,7 @@ final class ArcadeNightScene extends CanvasScene {
         outline(withAlpha(.9f * lit, 0xFF02010A), Math.max(2, 140 / Math.max(z0, 20)), quad);
         face(withAlpha(.92f, tintDark(tint)), side, z0, .08f, .92f, SCREEN_START, SCREEN_END);
         if (z0 < GAME_NEAR) {
-            game(Math.floorMod(index * 5 + side, 4), side, z0, tint, time + index * 1.7f, flicker, index * 2 + side);
+            game(mod(index * 5 + side, 4), side, z0, tint, time + index * 1.7f, flicker, index * 2 + side);
         } else {
             face(withAlpha(.35f * lit * flicker, tint), side, z0, .2f, .8f, .3f, .5f);
         }
@@ -207,6 +207,12 @@ final class ArcadeNightScene extends CanvasScene {
             face(withAlpha(.95f, WHITE), side, z0, .2f, .26f, .64f, .70f);
         }
         face(withAlpha(.55f * lit, tint), side, z0, .06f, .94f, .94f, .96f);                      // neon at the foot
+    }
+
+    /** Non-negative remainder (Math.floorMod needs Android 7). */
+    private static int mod(int a, int b) {
+        int r = a % b;
+        return r < 0 ? r + b : r;
     }
 
     private static int tintDark(int c) {

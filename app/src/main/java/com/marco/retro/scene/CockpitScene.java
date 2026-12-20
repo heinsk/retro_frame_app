@@ -51,6 +51,12 @@ final class CockpitScene extends CanvasScene {
     private String sectorText = "";
     private final String sector = string(R.string.cockpit_sector);
 
+    /** Non-negative remainder (Math.floorMod needs Android 7). */
+    private static int mod(int a, int b) {
+        int r = a % b;
+        return r < 0 ? r + b : r;
+    }
+
     private static float clamp(float v) {
         return v < 0 ? 0 : v > 1 ? 1 : v;
     }
@@ -373,10 +379,10 @@ final class CockpitScene extends CanvasScene {
         float clock = t + JUMP_PEAK_OFFSET;                                    // the destination changes at the flash
         int jumps = (int) Math.floor(clock / CYCLE);
         ts = clock - jumps * CYCLE;
-        dest = Math.floorMod(jumps, DESTINATIONS);
+        dest = mod(jumps, DESTINATIONS);
         if (jumps != lastJump) {
             lastJump = jumps;
-            sectorText = sector + " " + (100 + Math.floorMod(jumps * 37, 900));
+            sectorText = sector + " " + (100 + mod(jumps * 37, 900));
         }
         float c = t % 12, warp = c > 8.5f ? sin((c - 8.5f) / 3.5f * PI) : 0, sh = warp * 4;
         float cx = 480 + sin(t * .5f) * 30, cy = 220 + cos(t * .37f) * 16;
