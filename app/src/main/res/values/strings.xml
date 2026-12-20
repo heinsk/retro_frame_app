@@ -62,6 +62,7 @@
     <string name="plot_rose">ROSE CURVES</string>
     <string name="score">SCORE</string>
     <string name="brawler_advance">GO ▶</string>
+    <string name="brawler_advance_back">◀ GO</string>
     <string name="cockpit_shields">SHIELDS 98%</string>
     <string name="cockpit_speed">SPD</string>
     <string name="cockpit_energy">ENERGY</string>

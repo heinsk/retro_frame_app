@@ -59,6 +59,7 @@
     <string name="plot_rose">CURVAS DE ROSA</string>
     <string name="score">PUNTOS</string>
     <string name="brawler_advance">AVANZA ▶</string>
+    <string name="brawler_advance_back">◀ AVANZA</string>
     <string name="cockpit_shields">ESCUDOS 98%</string>
     <string name="cockpit_speed">VEL</string>
     <string name="cockpit_energy">ENERGIA</string>
