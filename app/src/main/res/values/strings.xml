@@ -67,6 +67,7 @@
     <string name="cockpit_energy">ENERGY</string>
     <string name="cockpit_jump">HYPERSPACE JUMP</string>
     <string name="cockpit_cruise">CRUISING</string>
+    <string name="cockpit_sector">SECTOR</string>
     <string name="maze_title">MAZE 01</string>
     <string name="space_escort">ESCORT 01</string>
     <string name="cassette_side">SIDE A</string>

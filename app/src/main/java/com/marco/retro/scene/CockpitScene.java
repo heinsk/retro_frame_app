@@ -31,6 +31,152 @@ final class CockpitScene extends CanvasScene {
     };
     private final float[] rockOutline = new float[20];
     private float[][] cs, ast;
+
+    // ---- destinations: after every hyperspace jump the ship arrives somewhere else ----
+    private static final float CYCLE = 12, JUMP_PEAK_OFFSET = 1.75f, ARRIVAL_START = 1.67f;
+    private static final int DESTINATIONS = 5;
+    /** Nebula colors of each destination. */
+    private static final int[][] NEBULA_COLORS = {
+        {rgb(.35f, 120, 40, 170), rgb(.3f, 20, 100, 170), rgb(.2f, 200, 60, 110)},     // blue planet
+        {rgb(.4f, 200, 70, 30), rgb(.3f, 160, 40, 40), rgb(.22f, 220, 150, 40)},       // red desert
+        {rgb(.32f, 20, 150, 120), rgb(.3f, 40, 90, 170), rgb(.2f, 120, 200, 90)},      // ringed giant
+        {rgb(.38f, 190, 40, 170), rgb(.3f, 90, 40, 200), rgb(.2f, 40, 120, 220)},      // violet night side
+        {rgb(.35f, 230, 160, 40), rgb(.3f, 200, 90, 40), rgb(.2f, 255, 220, 120)},     // a star behind a planet
+    };
+    /** Whether the destination has an asteroid field. */
+    private static final boolean[] ROCKS = {true, true, true, false, false};
+    /** Seconds since the last jump flash, the destination being shown and the text of its sector. */
+    private float ts;
+    private int dest, lastJump = Integer.MIN_VALUE;
+    private String sectorText = "";
+    private final String sector = string(R.string.cockpit_sector);
+
+    private static float clamp(float v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    private static float ease(float v) {
+        return v * v * (3 - 2 * v);
+    }
+
+    private static float hash(int a, int b) {
+        int h = a * 374761393 + b * 668265263;
+        h = (h ^ (h >>> 13)) * 1274126177;
+        return ((h ^ (h >>> 16)) & 0xFFFF) / 65535f;
+    }
+
+    /** What the ship sees after a jump; {@code grow} goes from small to 1 as it approaches. */
+    private void scenery(float t, float cx, float cy, float grow) {
+        switch (dest) {
+            case 0: bluePlanet(t, cx, cy, grow); break;
+            case 1: redDesert(t, cx, cy, grow); break;
+            case 2: ringedGiant(t, cx, cy, grow); break;
+            case 3: violetNight(t, cx, cy, grow); break;
+            default: starAndEclipse(t, cx, cy, grow);
+        }
+    }
+
+    private void ball(float r, int light, int mid, int dark) {
+        clipCircle(0, 0, r);
+        box(-r, -r, 2 * r, 2 * r, radial(-r * .43f, -r * .43f, r * .08f, r * 1.43f, light, mid, dark));
+    }
+
+    private void bluePlanet(float t, float cx, float cy, float grow) {
+        float px = cx + 260, py = cy - 60, r = 105 * grow;
+        pushOrigin(px, py);
+        ball(r, 0xFFBFE8FF, 0xFF2A6FB8, 0xFF050B22);
+        popOrigin();
+        ring(px, py, r + 3, rgb(.35f, 120, 200, 255), 6);
+        pushOrigin(cx + 110, cy - 135);
+        disc(0, 0, 18, radial(-7, -7, 2, 26, 0xFFEEEEEE, 0xFF333333));
+        popOrigin();
+        station(t, cx - 230 + sin(t * .2f) * 25, cy - 40);
+    }
+
+    private void redDesert(float t, float cx, float cy, float grow) {
+        float px = cx + 170, py = cy + 10, r = 120 * grow;
+        pushOrigin(px, py);
+        ball(r, 0xFFFFC38A, 0xFFB5441E, 0xFF1A0705);
+        for (int i = 0; i < 4; i++) {                                           // dunes and canyons
+            float y = -r * .55f + i * r * .36f;
+            seg(-r, y + 12 * sin(i * 1.7f), r, y - 10 * cos(i), withAlpha(.18f, 0xFF3A0F06), 8 + i * 2);
+        }
+        for (int i = 0; i < 6; i++) {
+            float a = hash(i, 5) * 6.28f, d = hash(i, 6) * r * .7f;
+            ring(cos(a) * d, sin(a) * d, r * (.05f + .05f * hash(i, 7)), withAlpha(.35f, 0xFF2A0A04), 2);
+        }
+        popOrigin();
+        ring(px, py, r + 3, rgb(.3f, 255, 150, 80), 6);
+        float mx = cx - 220 + sin(t * .25f) * 18, my = cy - 120;
+        disc(mx, my, 17, radial(mx - 5, my - 5, 2, 24, 0xFFD8CFC4, 0xFF3A322D));
+        disc(cx - 110 + cos(t * .3f) * 12, cy + 55, 8, radial(cx - 113, cy + 52, 1, 12, 0xFFE0B8A0, 0xFF3A2218));
+    }
+
+    private void ringedGiant(float t, float cx, float cy, float grow) {
+        float px = cx + 150, py = cy - 30, r = 105 * grow;
+        float[] widths = {10, 4, 7};
+        for (int pass = 0; pass < 2; pass++) {                                  // far half of the rings, planet, near half
+            if (pass == 1) {
+                pushOrigin(px, py);
+                ball(r, 0xFFFFE7B0, 0xFFC98A45, 0xFF2B1608);
+                for (int i = 0; i < 7; i++) {
+                    box(-r, -r + r * (.14f + .27f * i), 2 * r, r * .1f, withAlpha(.22f, i % 2 == 0 ? 0xFF8A4A1F : 0xFFFFF0C8));
+                }
+                popOrigin();
+            }
+            for (int k = 0; k < 3; k++) {
+                float rr = r * (1.75f + .22f * k);
+                ellipseArc(px, py, rr, rr * .24f, -.3f, pass == 0 ? PI : 0, pass == 0 ? 2 * PI : PI,
+                        withAlpha(.8f - k * .15f, k == 1 ? 0xFFF4DDB0 : 0xFFB98A55), widths[k] * grow);
+            }
+        }
+        station(t, cx - 250, cy + 40 + sin(t * .3f) * 10);
+    }
+
+    private void violetNight(float t, float cx, float cy, float grow) {
+        float px = cx + 190, py = cy - 15, r = 118 * grow;
+        pushOrigin(px, py);
+        ball(r, 0xFFE2B8FF, 0xFF6A2FB8, 0xFF06031A);
+        for (int i = 0; i < 70; i++) {                                          // cities on the night side
+            float a = hash(i, 3) * 6.28f, d = (float) Math.sqrt(hash(i, 4)) * r * .93f;
+            float x = cos(a) * d, y = sin(a) * d;
+            if ((x + y) * -.7f / r > -.1f) {
+                continue;
+            }
+            float blink = .5f + .5f * sin(t * 2 + i);
+            disc(x, y, 1.3f, withAlpha(.45f + .5f * blink, i % 3 == 0 ? 0xFFFFF0B0 : 0xFFFFB347));
+        }
+        popOrigin();
+        ring(px, py, r + 2, rgb(.4f, 200, 140, 255), 5);
+        pushOrigin(cx - 200 + cos(t * .2f) * 14, cy - 110);
+        disc(0, 0, 12, radial(-4, -4, 1, 17, 0xFFEEDDFF, 0xFF2A1844));
+        popOrigin();
+    }
+
+    private void starAndEclipse(float t, float cx, float cy, float grow) {
+        float sx = cx + 190, sy = cy - 120;
+        disc(sx, sy, 280, radial(sx, sy, 0, 280, rgb(.8f, 255, 235, 170), rgb(0, 255, 160, 60)));
+        for (int i = 0; i < 12; i++) {                                          // rays that turn slowly
+            float a = t * .06f + i * .5236f;
+            seg(sx + cos(a) * 60, sy + sin(a) * 60, sx + cos(a) * (150 + 60 * (i % 2)), sy + sin(a) * (150 + 60 * (i % 2)),
+                    rgb(.22f, 255, 240, 190), 2);
+        }
+        seg(sx - 230, sy, sx + 230, sy, rgb(.35f, 255, 240, 200), 2);
+        seg(sx, sy - 160, sx, sy + 160, rgb(.25f, 255, 240, 200), 1.5f);
+        disc(sx, sy, 46, radial(sx, sy, 0, 46, 0xFFFFFFFF, 0xFFFFE08A));
+        float px = cx + 110, py = cy - 20, r = 62 * grow;                       // a dark planet crossing the light
+        disc(px, py, r, 0xFF05060A);
+        arc(px, py, r, rgb(.9f, 255, 215, 120), 4, -1.9f, -.2f);
+        arc(px, py, r + 5, rgb(.3f, 255, 200, 100), 5, -1.7f, -.4f);
+    }
+
+    private void station(float t, float mx, float my) {
+        pushOrigin(mx, my);
+        poly(linear(0, -25, 0, 25, 0xFF8B93A8, 0xFF232838), -130, 8, -20, -18, 90, -6, 120, 6, 20, 20);
+        popOrigin();
+        poly(0xFF3A4258, mx - 30, my - 16, mx - 14, my - 34, mx + 22, my - 32, mx + 28, my - 13);
+        for (int i = 0; i < 12; i++) box(mx - 80 + i * 13, my + 4, 4, 2, (i + (int) (t * 2)) % 5 > 0 ? 0xFFFFE9A8 : 0xFF444444);
+    }
     private float[] rock(float z) {
         float[] k = new float[16];
         k[0] = (random() < .5f ? -1 : 1) * (.3f + random()); k[1] = random() * 1.6f - .8f; k[2] = z; k[3] = random() * 6; k[4] = random() - .5f;
@@ -39,7 +185,7 @@ final class CockpitScene extends CanvasScene {
     }
     private void outside(float t, float cx, float cy, float warp) {
         box(0, 0, 960, 600, 0xFF01020A);
-        int[] nc = ints(rgb(.35f, 120, 40, 170), rgb(.3f, 20, 100, 170), rgb(.2f, 200, 60, 110));
+        int[] nc = NEBULA_COLORS[dest];
         for (int i = 0; i < 3; i++) {
             float x = NEBULAE[i][0] + cx - 480, y = NEBULAE[i][1] + cy - 220;
             pushOrigin(x, y);
@@ -61,23 +207,14 @@ final class CockpitScene extends CanvasScene {
             opacity = 1;
             popOrigin();
         }
+        if (ts > ARRIVAL_START && ts < ARRIVAL_START + 1.8f && warp < .5f) {            // shock wave when the jump ends
+            float q = (ts - ARRIVAL_START) / 1.8f;
+            ring(cx, cy, 40 + q * 520, rgb((1 - q) * .55f, 200, 230, 255), 3 + 5 * (1 - q));
+        }
         if (warp < .5f) {
-            opacity = 1 - warp * 2;
-            float px = cx + 260, py = cy - 60;
-            pushOrigin(px, py);
-            clipCircle(0, 0, 105);
-            box(-105, -105, 210, 210, radial(-45, -45, 8, 150, 0xFFBFE8FF, 0xFF2A6FB8, 0xFF050B22));
-            popOrigin();
-            ring(px, py, 108, rgb(.35f, 120, 200, 255), 6);
-            pushOrigin(cx + 110, cy - 135);
-            disc(0, 0, 18, radial(-7, -7, 2, 26, 0xFFEEEEEE, 0xFF333333));
-            popOrigin();
-            float mx = cx - 230 + sin(t * .2f) * 25, my = cy - 40;
-            pushOrigin(mx, my);
-            poly(linear(0, -25, 0, 25, 0xFF8B93A8, 0xFF232838), -130, 8, -20, -18, 90, -6, 120, 6, 20, 20);
-            popOrigin();
-            poly(0xFF3A4258, mx - 30, my - 16, mx - 14, my - 34, mx + 22, my - 32, mx + 28, my - 13);
-            for (int i = 0; i < 12; i++) box(mx - 80 + i * 13, my + 4, 4, 2, (i + (int) (t * 2)) % 5 > 0 ? 0xFFFFE9A8 : 0xFF444444);
+            float e = ease(clamp((ts - ARRIVAL_START) / 4.5f));
+            opacity = (1 - warp * 2) * clamp((ts - ARRIVAL_START) / 1.4f);
+            scenery(t, cx, cy, .4f + .6f * e);
             opacity = 1;
         }
         Arrays.sort(ast, FARTHEST_FIRST);
@@ -91,6 +228,9 @@ final class CockpitScene extends CanvasScene {
             for (int i = 0; i < 10; i++) {
                 v[i * 2] = cos(k[3] + i * .628f) * s * k[5 + i];
                 v[i * 2 + 1] = sin(k[3] + i * .628f) * s * k[5 + i];
+            }
+            if (!ROCKS[dest]) {
+                continue;
             }
             float size = Math.max(4, snap(s, 4));
             pushOrigin(x, y);
@@ -209,8 +349,12 @@ final class CockpitScene extends CanvasScene {
             }
         }
         center(warp > .05f ? jump : cruise, 480, 320, c, 16, Typeface.MONOSPACE);
+        if (ts > 2 && ts < 7 && warp < .05f) {
+            float a = clamp(Math.min(ts - 2, 7 - ts));
+            center(sectorText, 480, 342, rgb(a * .9f, 92, 255, 176), 14, Typeface.MONOSPACE);
+        }
         float[] k = ast[ast.length - 1];
-        if (warp < .1f) {
+        if (warp < .1f && ROCKS[dest]) {
             float x = cx + k[0] / k[2] * 230, y = cy + k[1] / k[2] * 160, s = 14 / k[2] + 8;
             if (x > 200 && x < 760 && y > 90 && y < 370) {
                 for (int i = -1; i <= 1; i += 2)
@@ -225,6 +369,14 @@ final class CockpitScene extends CanvasScene {
         if (cs == null) {
             cs = new float[420][]; for (int i = 0; i < 420; i++) cs[i] = floats(random() * 2 - 1, random() * 2 - 1, random());
             ast = new float[7][]; for (int i = 0; i < 7; i++) ast[i] = rock(.2f + random());
+        }
+        float clock = t + JUMP_PEAK_OFFSET;                                    // the destination changes at the flash
+        int jumps = (int) Math.floor(clock / CYCLE);
+        ts = clock - jumps * CYCLE;
+        dest = Math.floorMod(jumps, DESTINATIONS);
+        if (jumps != lastJump) {
+            lastJump = jumps;
+            sectorText = sector + " " + (100 + Math.floorMod(jumps * 37, 900));
         }
         float c = t % 12, warp = c > 8.5f ? sin((c - 8.5f) / 3.5f * PI) : 0, sh = warp * 4;
         float cx = 480 + sin(t * .5f) * 30, cy = 220 + cos(t * .37f) * 16;

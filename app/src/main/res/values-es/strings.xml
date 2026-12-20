@@ -64,6 +64,7 @@
     <string name="cockpit_energy">ENERGIA</string>
     <string name="cockpit_jump">SALTO HIPERESPACIAL</string>
     <string name="cockpit_cruise">CRUCERO</string>
+    <string name="cockpit_sector">SECTOR</string>
     <string name="maze_title">LABERINTO 01</string>
     <string name="space_escort">ESCOLTA 01</string>
     <string name="cassette_side">LADO A</string>
