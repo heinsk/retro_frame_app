@@ -43,6 +43,8 @@ public final class SessionRecorder {
     /** Native memory seen last in each of the most recent scenes. */
     private final List<String> history = new ArrayList<String>();
     private int recordedChanges = -1;
+    /** Set when the app dies of an error; from then on the report must not be replaced by a freeze note. */
+    private volatile boolean crashed;
 
     public SessionRecorder(Context context, Source source) {
         this.store = context.getSharedPreferences("session", Context.MODE_PRIVATE);
@@ -52,8 +54,10 @@ public final class SessionRecorder {
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(Thread thread, Throwable error) {
+                crashed = true;
                 String trace = Log.getStackTraceString(error);
-                store.edit().putString(PROBLEM, "ERROR\n" + trace.substring(0, Math.min(1500, trace.length()))).commit();
+                store.edit().putString(PROBLEM, "ERROR in " + thread.getName() + "\n"
+                        + trace.substring(0, Math.min(1500, trace.length()))).commit();
                 previousHandler.uncaughtException(thread, error);
             }
         });
@@ -130,6 +134,9 @@ public final class SessionRecorder {
     }
 
     private void save() {
+        if (crashed) {
+            return;
+        }
         Runtime runtime = Runtime.getRuntime();
         long now = SystemClock.uptimeMillis();
         remember(source.sceneName(), Debug.getNativeHeapAllocatedSize() / 1048576);
@@ -138,7 +145,7 @@ public final class SessionRecorder {
                 (runtime.totalMemory() - runtime.freeMemory()) / 1048576, runtime.maxMemory() / 1048576,
                 Debug.getNativeHeapAllocatedSize() / 1048576, Debug.getPss() / 1024, historyText()));
         long silent = now - source.lastFrameAt();
-        if (silent > FROZEN_AFTER) {
+        if (silent > FROZEN_AFTER && !crashed) {
             StringBuilder trace = new StringBuilder(context.getString(R.string.report_frozen, silent / 1000));
             for (StackTraceElement element : Looper.getMainLooper().getThread().getStackTrace()) {
                 if (trace.length() < 1500) {
