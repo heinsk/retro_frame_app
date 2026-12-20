@@ -112,4 +112,6 @@
     <string name="scene_terminal">Retro terminal</string>
     <string name="scene_charts">Retro charts</string>
     <string name="scene_neon_car">Neon car</string>
+    <string name="scene_night_arcade">Night arcade</string>
+    <string name="scene_vinyl">Retro vinyl</string>
 </resources>

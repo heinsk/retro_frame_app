@@ -182,6 +182,18 @@ public final class SceneCatalog {
                 public Scene create() {
                     return new NeonCarScene();
                 }
+            },
+            new Entry(R.string.scene_night_arcade) {
+                @Override
+                public Scene create() {
+                    return new ArcadeNightScene();
+                }
+            },
+            new Entry(R.string.scene_vinyl) {
+                @Override
+                public Scene create() {
+                    return new VinylScene();
+                }
             }
     };
 

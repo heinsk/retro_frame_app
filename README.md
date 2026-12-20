@@ -31,6 +31,8 @@ No pide permisos ni usa internet.
 | 21 | Terminal retro | Computadora de los 80 que escribe, compila y ejecuta un Quick Sort en Turbo Pascal y en C++. |
 | 22 | Gráficas retro | Programa de gráficos con barras, línea y pastel en los colores de las tarjetas de video antiguas; late con la música. |
 | 23 | Auto neón | Una figura holográfica con traje electrónico se escanea sobre una rejilla neón, se convierte en una esfera de luz y esta traza por ambos lados un auto deportivo, que luego se aleja. |
+| 24 | Arcade nocturno | Pasillo de una sala de videojuegos de los 80 con gabinetes que muestran minijuegos (nave, bloques, serpiente y pelota), luces de techo y un letrero "INSERT COIN" que parpadea. |
+| 25 | Vinilo retro | Un disco de vinilo gira bajo un brazo con aguja sobre una rejilla de neón, con notas musicales, estrellas y un pequeño ecualizador. |
 
 ## Inicio
 

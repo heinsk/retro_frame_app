@@ -109,4 +109,6 @@
     <string name="scene_terminal">Terminal retro</string>
     <string name="scene_charts">Gráficas retro</string>
     <string name="scene_neon_car">Auto neón</string>
+    <string name="scene_night_arcade">Arcade nocturno</string>
+    <string name="scene_vinyl">Vinilo retro</string>
 </resources>
